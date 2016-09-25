@@ -94,6 +94,9 @@ Note that we force the setting of final modifiers everywhere. This has two advan
 
 ### Setup Templates
 
+The iObserve templates have been extended by a template for the standard file header.
+It can be applied to the header by moving the cursor to the top left and pressing CTRL-Space for context help. By selecting the **header** template from the list, the editor adds the header template include the correct year for the code revision.
+
 Unfold the **Editor** option and select **Templates**.
 
 <img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-java-templates.png" width="100%" alt="Java Templates">
