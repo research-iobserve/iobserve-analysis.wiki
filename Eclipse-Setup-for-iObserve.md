@@ -72,7 +72,7 @@ The result should look like in the image above.
 
 Note that we force the setting of final modifiers everywhere. This has two advantages. First, it indicates to the reader that this property, parameter and variable is not modified, i.e., no new object is assigned to it. This increases code readability. Second, it hinders programmers to modify properties accidentally or in case they should be modifiable, shows that there is some mix up somewhere else in the code. You may also consulte the checkstyle manual on this property.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-member-access.png" width="75%" alt="Member Access">
+<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-member-access.png" width="90%" alt="Member Access">
 
 * Select the tab **Member Accesss**
 * Select the options as displayed in the picture.
