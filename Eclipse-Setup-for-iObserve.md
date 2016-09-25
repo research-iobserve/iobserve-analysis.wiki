@@ -23,5 +23,82 @@ To start the configuration: Start Eclipse and open the **Preferences** page (**W
 
 ### Setup the Clean Up
 
-Unfold the Java Code Style option and then Clean Up. This will open the clean up form in the dialog.
-Check the Enable project specific settings. This enables all the dialog options below.
+Unfold the **Java Code Style** option and then **Clean Up**. This will open the clean up form in the dialog.
+
+IMAGE
+
+* Now click on the **Import...**-button under **Active - Profile**. This brings up a file dialog.
+* Select in the file dialog the `iobserve-eclipse-cleanup.xml` in the **iobserve directory**.
+* Ensure that the **iObserve cleanup Rules** are displayed as active entry in the selector below.
+* Finally click on Apply to apply the clean up settings.
+
+### Setup the Formatter
+
+Unfold the **Java Code Style** option and then **Formatter**. This will open the formatter form in the dialog.
+
+IMAGE
+
+* Now click on the **Import...**-button under **Active - Profile**. This brings up a file dialog.
+* Select in the file dialog the `iobserve-eclipse-formatter.xml` in the **iobserve directory**.
+* Ensure that the **iObserve Code Format** is displayed as active entry in the selector below.
+* Finally click on Apply to apply the formatter settings.
+
+### Setup the Save Actions
+
+Save actions are applied to the content while saving the file. the are setup in the project properties dialog.
+
+Unfold the **Java Editor** option and select **Save Actions**.
+
+IMAGE
+
+* Check **Perform the selection actions on save**
+* Check **Format source code**
+* Check **Organize imports**
+* Check **Additional Actions**
+
+The result should look like in the image above.
+
+* Click on the **Configure...***-button right of the list of additional actions. This brings up the save action configuration.
+
+IMAGE
+
+* Select the tab **Code Organizing**
+* Select the options as displayed in the picture (above).
+
+IMAGE
+
+* Select the tab **Code Style**
+* Select the options as displayed in the picture.
+
+Note that we force the setting of final modifiers everywhere. This has two advantages. First, it indicates to the reader that this property, parameter and variable is not modified, i.e., no new object is assigned to it. This increases code readability. Second, it hinders programmers to modify properties accidentally or in case they should be modifiable, shows that there is some mix up somewhere else in the code. You may also consulte the checkstyle manual on this property.
+
+IMAGE
+
+* Select the tab **Member Accesss**
+* Select the options as displayed in the picture.
+
+IMAGE
+
+* Select the tab **Missing Code**
+* Select the options as displayed in the picture.
+
+IMAGE
+
+* Select the tab **Unnecessary Code**
+* Select the options as displayed in the picture.
+
+* Now click on **Ok** to accept the setup.
+
+* In the **Save Actions** tab, press **Apply** to apply these settings.
+
+
+### Setup Templates
+
+Unfold the **Editor** option and select **Templates**.
+
+IMAGE
+
+* Select the **Import...**-button on the right. This brings up a file dialog.
+* Select in the file dialog the `iobserve-java-templates.xml` in the **iobserve directory**.
+* In the **Templates**,  press **Apply** to apply these settings.
+* Press the **Ok**-button.
