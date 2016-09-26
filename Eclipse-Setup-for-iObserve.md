@@ -104,4 +104,17 @@ Unfold the **Editor** option and select **Templates**.
 * Select the **Import...**-button on the right. This brings up a file dialog.
 * Select in the file dialog the `iobserve-java-templates.xml` in the **iobserve directory**.
 * In the **Templates**,  press **Apply** to apply these settings.
+
+### Character Encoding
+
+To avoid encoding issues (which can also be handled by git) you may want to set the correct encoding in Eclipse.
+This task is optional, as it can also be performed by git. In case you want to use you OS native settings, please configure git to manage encoding and line end conversion.
+
+<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/workspace-encoding.png" width="100%" alt="Workspace Encoding">
+
+* Unfold **General** option and select **Workspace**
+* Check if **Text file encoding** is set to **UTF-8**
+* Check if **New text file line delimeter** is set to **Unix**
+* In the **Templates**,  press **Apply** to apply these settings.
+
 * Press the **Ok**-button.
