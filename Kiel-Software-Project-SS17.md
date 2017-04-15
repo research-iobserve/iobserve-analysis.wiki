@@ -21,7 +21,7 @@ Related repositories:
 - User behavior visualization https://github.com/research-iobserve/iobserve-ui-user-behavior
 - Analysis architecture
 
-## Collection of Allocation and Resource Utilization
+## Collection of Allocation and Resource Utilization via SNMP
 
 Beside deployments and allocations, iObserve must be able to collect resource utilization of hosts and also network devices. Therefore, Kieker must be supplemented to support for SNMPv2/3 and be able to retrieve SNMP messages and map them to Kieker records.
 In addition it should be possible to activate and deactivate SNMP monitoring.
