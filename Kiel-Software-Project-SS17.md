@@ -27,6 +27,8 @@ Until now, the analysis uses files to store information about the observed syste
 
 Note: Palladio packages are available in the iobserve-repository
 
+Your task landing page is [[here|Software-Knowledge-Repository]]
+
 ## Integration of the Deployment Visualization and Analysis
 
 The iObserve analysis already has filters to handle deployments and undeployments as well as allocations and deallocations, which modify the model in the central knowledge repository. However, these filters cannot talk to the deployment visualization. Furthermore, the visualization lacks information on performance and other qualities, which can also be visualized. Finally, the visualization must be extended to be able to represent user groups (as elements of the deployment and architecture) and connected to the user-behavior visualization. 
@@ -36,6 +38,8 @@ Related repositories:
 - User behavior visualization https://github.com/research-iobserve/iobserve-ui-user-behavior
 - Palladio https://sdqweb.ipd.kit.edu/wiki/Palladio_Component_Model
 - Analysis architecture
+
+Your task landing page is [[here|Integration-of-the-Deployment-Visualization-and-Analysis]]
 
 ## Collection of Allocation and Resource Utilization via SNMP
 
@@ -53,3 +57,5 @@ Additional information can be found here:
 Main goals are:
 - a reader for SNMP messages which allows to map SNMP messages to onto Kieker records.
 - an abstract Kieker agent, which can be extended/subclassed to be able to send specific monitoring data via SNMP.
+
+Your task landing page is [[here|Collection-of-Allocation-and-Resource-Utilization-via-SNMP]]
