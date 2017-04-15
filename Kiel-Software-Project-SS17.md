@@ -4,7 +4,7 @@ In this year's master project, we address three tasks to achieve a better modula
 
 ## Development of a Software-Knowledge-Repository
 
-Until now, the analysis uses files to store information about the observed system. This has the disadvantage that when different analyses want to read and modify the information simultaneously, information might get lost or is overwritten. To solve this issue, we need a **knowledge repository ** which is able to handle concurrent access and different versions of the system. We propose to use Neo4J to serialize and query the information.
+Until now, the analysis uses files to store information about the observed system. This has the disadvantage that when different analyses want to read and modify the information simultaneously, information might get lost or is overwritten. To solve this issue, we need a **knowledge repository** which is able to handle concurrent access and different versions of the system. We propose to use Neo4J to serialize and query the information.
 
 ## Integration of the Deployment Visualization and Analysis
 
