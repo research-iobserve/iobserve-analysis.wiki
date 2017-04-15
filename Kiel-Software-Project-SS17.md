@@ -1,6 +1,21 @@
 In this year's master project, we address three tasks to achieve a better modularized and integrated analysis for iObserve. 
 
-# Tasks
+Below you find the three task description and further links which might be helpful. For each task, we created a separate wiki page which you may use to document your efforts, describe the requirements, the design and implementation of your software. In case you have to perform reverse engineering you also document the old design of the software. Please make use of the ticket system to document features which realize requirements.
+
+# General Approach
+
+- Have a look at all the technology which is related to your task
+  - If there are tutorials available use them to make you familiar with the technology
+  - Sometimes there exist vlog posts on youtube which explain how to use a specific technology
+- Have a look at the existing iobserve-analysis (task 1 and 2)
+- Have a look at Kieker (task 3) especially how writers are constructed. As the writer architecture changed recently, we have to discuss this with the author (Christian Wulf)
+- Collect your requirements (we will discuss them in our weekly meetings)
+- Come up with a design (we will discuss that in our weekly meetings)
+- Testing is an important element of software development. Therefore, come up with a plan to implement testing (unit-testing, e.g., JUnit4 and integration testing).
+- Write user documentation
+- Compile a presentation at the end of the master project
+
+# Task Descriptions
 
 ## Development of a Software-Knowledge-Repository
 
@@ -19,6 +34,7 @@ The iObserve analysis already has filters to handle deployments and undeployment
 Related repositories:
 - Deployment visualization https://github.com/research-iobserve/iobserve-ui-deployment
 - User behavior visualization https://github.com/research-iobserve/iobserve-ui-user-behavior
+- Palladio https://sdqweb.ipd.kit.edu/wiki/Palladio_Component_Model
 - Analysis architecture
 
 ## Collection of Allocation and Resource Utilization via SNMP
@@ -32,6 +48,7 @@ Additional information can be found here:
 - Oracle documentation on Java SNMP support http://docs.oracle.com/javase/7/docs/technotes/guides/management/snmp.html
 - Create an SNMP server http://www.jitendrazaa.com/blog/java/snmp/creating-snmp-agent-server-in-java-using-snmp4j/
 - SNMP specfication https://tools.ietf.org/html/rfc1213
+- Kieker https://www.kieker-monitoring.net
 
 Main goals are:
 - a reader for SNMP messages which allows to map SNMP messages to onto Kieker records.
