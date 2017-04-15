@@ -4,9 +4,11 @@ Below you find the three task description and further links which might be helpf
 
 # General Approach
 
-- Have a look at all the technology which is related to your task
+- Install an appropriate IDE, e.g. Eclipse
+- Have a look at all the technology which is related to your task (use your favorite search engine)
   - If there are tutorials available use them to make you familiar with the technology
   - Sometimes there exist vlog posts on youtube which explain how to use a specific technology
+- Setup your Eclipse development environment (in case you are using it, otherwise you have to adjust the code formatting and implementation settings of your IDE). You find the necessary information [[here|Eclipse-Setup-for-iObserve]]
 - Have a look at the existing iobserve-analysis (task 1 and 2)
 - Have a look at Kieker (task 3) especially how writers are constructed. As the writer architecture changed recently, we have to discuss this with the author (Christian Wulf)
 - Collect your requirements (we will discuss them in our weekly meetings)
@@ -14,6 +16,8 @@ Below you find the three task description and further links which might be helpf
 - Testing is an important element of software development. Therefore, come up with a plan to implement testing (unit-testing, e.g., JUnit4 and integration testing).
 - Write user documentation
 - Compile a presentation at the end of the master project
+
+**Note:** In case you have trouble setting up your IDE or accessing repositories, please consult Reiner or Marc by mail or visit them in their office.
 
 # Task Descriptions
 
