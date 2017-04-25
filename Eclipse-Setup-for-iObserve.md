@@ -115,6 +115,25 @@ This task is optional, as it can also be performed by git. In case you want to u
 * Unfold **General** option and select **Workspace**
 * Check if **Text file encoding** is set to **UTF-8**
 * Check if **New text file line delimeter** is set to **Unix**
-* In the **Templates**,  press **Apply** to apply these settings.
 
 * Press the **Ok**-button.
+
+### Add Checkstyle Configuration
+
+In the Workspace preferences search for **Checkstyle**.
+
+<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/checkstyle.png" width="100%" alt="Workspace Encoding">
+
+* Click on **New...**
+* Choose for **Type** the **Project Relative Configuration** 
+* **Name** it **iObserve**
+* Click on the **Browse...* button and look in **iobserve-analysis** for `iobserve-checkstyle-rules.xml`
+* Click **Ok** and leave the preference dialog
+
+* Go to each project and open the properties dialog
+* Select the **Checkstyle** option
+* Select **iObserve** as **Simple** configuration
+* Check **Checkstyle active for this project**
+* Click **Ok**
+
+You may perform this task only for those projects you are working on.
