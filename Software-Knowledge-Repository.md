@@ -2,7 +2,7 @@ Until now, the analysis uses files to store information about the observed syste
 
 # Development Goals
 
-### 1. Set up and get familiar with the technologies to be used.
+### 1. Set up and Get Familiar with the Technologies to Be Used
 The goal is to gain a general idea of the technologies to be used. Inspect the Palladio metamodel and iObserve analysis, get familiar with Neo4J and set everything up. A small prototype (can be found [here](https://github.com/LarsBluemke/neo4j-repository-prototype)) was implemented to get familiar with Neo4J and to get a first impression of how models could be mapped to graphs. This prototype can be expanded in the future to test features in a small environment.
 
 ### 2. Implementation of a First Version of an Embedded Neo4J Database to Store PCM Models
@@ -12,7 +12,7 @@ In this step the main focus is on
 
 For this reason a mapping from model to graph must be defined and implemented.
 
-### 3. Design and Implementation of a database API
+### 3. Design and Implementation of a Database API
 The API shall provide access to the Neo4J graph database and provide an alternative approach to the existing implementation which uses files to store the models and ModelProvider classes to access them. Key features of the new API will be:
 1. CRUD Operations: The API shall provide basic [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations.
 2. Basic versioning: The database shall include the current version of the models as well as several modified version of this current models resulting from the analysis.
