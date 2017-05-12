@@ -10,7 +10,7 @@ In this step the main focus is on
 1. serializing the different types of Palladio models in a Neo4J graph
 2. deserializing such a graph back to a model
 
-For this reason a mapping from model to graph must be defined and implemented.
+For this reason a mapping from model to graph must be defined and implemented. The implementation takes place on [this branch](https://github.com/research-iobserve/iobserve-analysis/tree/lbl-knowledgerepository). 
 
 ### 3. Design and Implementation of a Database API
 The API shall provide access to the Neo4J graph database and provide an alternative approach to the existing implementation which uses files to store the models and ModelProvider classes to access them. Key features of the new API will be:
