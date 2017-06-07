@@ -23,21 +23,51 @@ All operations finally provided by the API have to be tested to make sure they w
 
 ### Schedule
 **Goals:**
-1.6. So far: Implemented create/read of repository (reading without datatypes)
-8.6. Implement read with datatypes ```diff
-+ this will be highlighted in green
-- this will be highlighted in red
+* 1.6. 
+```diff
++ Implement partial create/read methods for repository model (reading without datatypes)
 ```
-15.6. 
-22.6. Update mechanism
-29.6.
-6.7.
-13.7.
-20.7.
-27.7.
-3.8.
-10.8.
-17.8.
-24.8.
-31.8.
+* 8.6. 
+```diff 
++ Implement read with datatypes
+- Implement update, delete
+```
+* 15.6. 
+```diff 
+- Implement delete
+- Test and fix compatibility to other model types
+```
+* 22.6.
+```diff
+- Test and fix compatibility to other model types
+- Implement update
+- Reimplement old providers with new api for compatibility 
+```
+* 29.6.
+```diff
+- Come up with a concept for model versioning
+- Test parallel access and come up with problems/necessary improvements
+```
+* 6.7.
+```diff
+- Implement versioning part 1
+```
+* 13.7.
+```diff
+- Fix/improve parallel access
+- Implement versioning part 2
+```
+* 20.7.
+```diff
+- Learn for exam(s)
+```
+* 27.7.
+* 3.8. 
+* 10.8.
+```diff
+- Write tests
+```
+* 17.8.
+* 24.8.
+* 31.8.
 ...
