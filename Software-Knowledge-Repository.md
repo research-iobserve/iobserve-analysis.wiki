@@ -20,3 +20,24 @@ The API shall provide access to the Neo4J graph database and provide an alternat
 
 ### 4. Test the API
 All operations finally provided by the API have to be tested to make sure they work as intended and, for example, do not damage the models.
+
+### Schedule
+**Goals:**
+1.6. So far: Implemented create/read of repository (reading without datatypes)
+8.6. Implement read with datatypes ```diff
++ this will be highlighted in green
+- this will be highlighted in red
+```
+15.6. 
+22.6. Update mechanism
+29.6.
+6.7.
+13.7.
+20.7.
+27.7.
+3.8.
+10.8.
+17.8.
+24.8.
+31.8.
+...
