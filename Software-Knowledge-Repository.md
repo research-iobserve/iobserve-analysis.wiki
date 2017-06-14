@@ -34,13 +34,13 @@ All operations finally provided by the API have to be tested to make sure they w
 ```
 * 15.6. 
 ```diff 
-- Implement delete
-- Test and fix compatibility to other model types
++ Implement delete
++ Test compatibility to other model types
 ```
 * 22.6.
 ```diff
-- Test and fix compatibility to other model types
-- Implement update
+- Fix compatibility to other model types
++ Implement update (using delete and create)
 - Reimplement old providers with new api for compatibility 
 ```
 * 29.6.
