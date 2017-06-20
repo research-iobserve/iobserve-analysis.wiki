@@ -16,3 +16,7 @@ We use this supplementary repository to provide jars which are not available via
 * Add a line with the following property: `api.baseline=/PATH/iobserve-repository/mvn-repo`
 
 Note: the path must be an absolute path.
+
+## Compilation
+
+You can compile it on command line with `./gradlew` or in Eclipse (requires gradle support). Note the project must be imported as gradle project.
