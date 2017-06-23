@@ -39,33 +39,45 @@ All operations finally provided by the API have to be tested to make sure they w
 ```
 * 22.6.
 ```diff
-- Fix compatibility to other model types
++ Fix compatibility to other model types
 + Implement update (using delete and create)
-- Reimplement old providers with new api for compatibility 
++ Reimplement old providers with new api for compatibility 
 ```
 * 29.6.
 ```diff
+- use emf proxy mechanism for references to other models
+- writing: store uri relative to root in the graph
+- reading: create proxy node using the uri stored in the node
 - Come up with a concept for model versioning
-- Test parallel access and come up with problems/necessary improvements
 ```
 * 6.7.
 ```diff
-- Implement versioning part 1
+- Create concept for the basic lock mechanism with read-only and read-and-edit methods we discussed
+- Implement versioning
 ```
 * 13.7.
 ```diff
-- Fix/improve parallel access
-- Implement versioning part 2
+- Implement basic lock mechanism
 ```
 * 20.7.
 ```diff
-- Learn for exam(s)
+- Learn for exams
 ```
 * 27.7.
+```diff
+- Write tests
+- Write wiki
+- Fix bugs
+```
 * 3.8. 
+```diff
+- Learn for exam
+```
 * 10.8.
 ```diff
 - Write tests
+- Write wiki
+- Fix bugs
 ```
 * 17.8.
 * 24.8.
