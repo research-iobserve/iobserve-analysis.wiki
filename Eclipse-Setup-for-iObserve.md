@@ -112,8 +112,6 @@ You can also add code templates to automatically insert the license header when 
 In the Java option under Code Style click on the settings for **Code Templates**.
 <img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/java-code-templates.png" width="100%" alt="Java Code Templates">
 
-* Unfold the line for **Comments**
-* Click on **Files**
 * Click on **Import**
 * Select in the file dialog the `iobserve-java-codetemplates.xml` in the **iobserve directory**
 
