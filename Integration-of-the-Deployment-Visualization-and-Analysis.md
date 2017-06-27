@@ -15,6 +15,7 @@
 ### 6.7.
 - send an example query to iobserve-ui-deployment 
 - rearrange and modify TDeployment, TUndeployment and TAllocation
+- implement VisualizationUpdateStage for TAllocation
 - implement VisualizationUpdateStage for TDeployment
 - implement VisualizationUpdateStage for TUnDeployment
 - initialize visualization, send whole model to iobserve-ui-deployment
