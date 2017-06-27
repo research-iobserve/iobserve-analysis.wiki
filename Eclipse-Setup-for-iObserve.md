@@ -110,7 +110,7 @@ Unfold the **Editor** option and select **Templates**.
 You can also add code templates to automatically insert the license header when a new Java file is created.
 
 In the Java option under Code Style click on the settings for **Code Templates**.
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/java-code-templates.png" width="70%" alt="Java Code Templates">
+<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/java-code-templates.png" width="100%" alt="Java Code Templates">
 
 * Unfold the line for **Comments**
 * Click on **Files**
