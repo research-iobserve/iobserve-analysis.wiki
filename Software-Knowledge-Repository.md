@@ -61,17 +61,17 @@ All operations finally provided by the API have to be tested to make sure they w
 ```
 * 20.7.
 ```diff
-- Learn for exams
+- Learn for exams (17.7. + 21.7.)
 ```
 * 27.7.
+```diff
+- Learn for exam (26.7.)
+```
+* 3.8.
 ```diff
 - Write tests
 - Write wiki
 - Fix bugs
-```
-* 3.8. 
-```diff
-- Learn for exam
 ```
 * 10.8.
 ```diff
