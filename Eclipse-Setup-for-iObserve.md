@@ -99,11 +99,26 @@ It can be applied to the header by moving the cursor to the top left and pressin
 
 Unfold the **Editor** option and select **Templates**.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-java-templates.png" width="100%" alt="Java Templates">
+
 
 * Select the **Import...**-button on the right. This brings up a file dialog.
 * Select in the file dialog the `iobserve-java-templates.xml` in the **iobserve directory**.
 * In the **Templates**,  press **Apply** to apply these settings.
+
+#### Setup the Header for new Files
+
+You can also add code templates to automatically insert the license header when a new Java file is created.
+
+In the Java option under Code Style click on the settings for **Code Templates**.
+<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/java-code-templates.png" width="70%" alt="Java Code Templates">
+
+* Unfold the line for **Comments**
+* Click on **Files**
+* Click on **Import**
+* Select in the file dialog the `iobserve-java-codetemplates.xml` in the **iobserve directory**
+
+* Click **Ok** and then **Apply**
+
 
 ### Character Encoding
 
