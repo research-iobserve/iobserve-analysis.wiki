@@ -46,14 +46,15 @@ All operations finally provided by the API have to be tested to make sure they w
 * 29.6.
 ```diff
 - use emf proxy mechanism for references to other models
-- writing: store uri relative to root in the graph
-- reading: create proxy node using the uri stored in the node
-- Come up with a concept for model versioning
++ writing: store uri relative to root in the graph
++ reading: create "proxy object" using the uri stored in the node
+- with partial reading no Resource objects are created so emf proxy mechansim is not 100% applicable
++ Come up with a concept for model versioning
 ```
 * 6.7.
 ```diff
 - Create concept for the basic lock mechanism with read-only and read-and-edit methods we discussed
-- Implement versioning
++ Implement versioning
 ```
 * 13.7.
 ```diff
