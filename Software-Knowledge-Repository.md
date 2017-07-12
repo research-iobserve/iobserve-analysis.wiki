@@ -58,7 +58,8 @@ All operations finally provided by the API have to be tested to make sure they w
 ```
 * 13.7.
 ```diff
-- Implement basic lock mechanism
++ Implement basic lock mechanism
++ New update method (no longer delete + create) which now also works for partial updates correctly
 ```
 * 20.7.
 ```diff
@@ -68,19 +69,9 @@ All operations finally provided by the API have to be tested to make sure they w
 ```diff
 - Learn for exam (26.7.)
 ```
-* 3.8.
+* 3.8. until 30.9.
 ```diff
 - Write tests
 - Write wiki
 - Fix bugs
 ```
-* 10.8.
-```diff
-- Write tests
-- Write wiki
-- Fix bugs
-```
-* 17.8.
-* 24.8.
-* 31.8.
-...
