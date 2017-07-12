@@ -53,7 +53,7 @@ All operations finally provided by the API have to be tested to make sure they w
 ```
 * 6.7.
 ```diff
-- Create concept for the basic lock mechanism with read-only and read-and-edit methods we discussed
++ Create concept for the basic lock mechanism with read-only and read-and-edit methods we discussed
 + Implement versioning
 ```
 * 13.7.
