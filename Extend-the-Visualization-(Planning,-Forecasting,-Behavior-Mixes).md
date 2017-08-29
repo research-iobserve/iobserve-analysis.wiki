@@ -5,9 +5,9 @@ In the future these services should be able to display more types of models and 
 For example, it should enable an operator to view forecasts of the system behavior, choose one of the created alternatives and plan certain events, like expected workloads in a sale.
 
 ## Related Repositories 
-https://github.com/research-iobserve/iobserve-analysis
-https://github.com/research-iobserve/iobserve-ui-deployment
-https://github.com/research-iobserve/iobserve-ui-user-behavior
+https://github.com/research-iobserve/iobserve-analysis <br>
+https://github.com/research-iobserve/iobserve-ui-deployment <br>
+https://github.com/research-iobserve/iobserve-ui-user-behavior <br>
 
 # Documentation
 Write me :)
