@@ -28,4 +28,6 @@ At the end of the semester a presentation takes place where every team presents 
 **Note:** In case you have trouble setting up your IDE or accessing repositories, please consult Reiner or Marc by mail or visit them in their office.
 
 # Task Descriptions WS17/18
-
+- https://github.com/research-iobserve/iobserve-analysis/wiki/Extend-the-Visualization-(Planning,-Forecasting,-Behavior-Mixes)
+- https://github.com/research-iobserve/iobserve-analysis/wiki/Refactoring-and-Modernization-of-the-Behavior-Analysis
+- https://github.com/research-iobserve/iobserve-analysis/wiki/Computation-and-Visualization-of-Planning-Alternatives-in-the-Adaptation-in-iObserve
