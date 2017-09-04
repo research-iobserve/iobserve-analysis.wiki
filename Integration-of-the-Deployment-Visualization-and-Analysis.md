@@ -4,7 +4,7 @@ If you want to use the iobserve analysis with the integrated deployment visualiz
 Basically three components have to work together in this case. The replayer sends kieker records to the analysis. The analysis works on those and additional data (namely pcm models) and sends visualization elements in JSON to the deployment visualization. In the end the user can look at the analyzed system and its components in the browser.
 
 ## Prerequisites
-You need `iobserve-ui-deployment` and `iobserve-analysis` (branch: master-project-ss17). Follow the install instructions of those projects. You will find them in the `research-iobserve` repository.
+You need `iobserve-ui-deployment`(branch: jweg-iobserveIntegration) and `iobserve-analysis` (branch: master-project-ss17). Follow the install instructions of those projects. You will find them in the `research-iobserve` repository.
 
 ## Execution
 For the execution you need the deployment visualization, the iobserve-service and the replayer running in this order.
