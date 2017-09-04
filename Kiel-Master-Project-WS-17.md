@@ -9,6 +9,8 @@ We will meet on a weekly basis; the appointment is made at the beginning of the 
 After the first weeks, the team will present their planned Project in a short proposal (~30 min for the whole project)
 At the end of the semester a presentation takes place where every team presents their work and describe their role in the team.
 
+These (and other) topics may also be suitable for Bachelor and Master theses or the research project for the master's degree.  
+
 # General Approach
 
 - Install an appropriate IDE, e.g. Eclipse.
