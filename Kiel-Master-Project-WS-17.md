@@ -11,6 +11,10 @@ At the end of the semester a presentation takes place where every team presents 
 
 These (and other) topics may also be suitable for Bachelor and Master theses or the research project for the master's degree.  
 
+# Preliminary Meeting
+For a first get-together we meet at 25th of October in Cap4 room 1210 to discuss the details that await you in this project. If you want to participate in the project but can't attend the meeting, please send an E-Mail to mad@informatik.uni-kiel.de .
+The task assignments will be made in our second meeting.
+
 # General Approach
 
 - Install an appropriate IDE, e.g. Eclipse.
