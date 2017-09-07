@@ -1,18 +1,26 @@
 # Motivation
-Until now, the analysis has used files to store information about the observed system. This had the disadvantage that when different analyses wanted to read and modify the information simultaneously, information might got lost or was overwritten. To solve this issue, we needed a knowledge repository which was able to handle concurrent access and different versions of the system. This article presents a solution created by Lars Erik Blümke during the 2017 master project at Kiel University which uses Neo4j to serialize and query the information.
+Until now, the analysis has used files to store information about the observed system. This had the disadvantage that when different analyses wanted to read and modify the information simultaneously, information might got lost or was overwritten. To solve this issue, we needed a knowledge repository which was able to handle concurrent access and different versions of the system. This article presents a solution created by Lars Blümke during the 2017 master project at Kiel University which uses Neo4j to serialize and query the information.
 
 # Neo4j
 Short introduction, dependency to neo4j, propose separate neo4j installation + browser visualisation for developers who continue developing the repository and need to debug the provider.
 
 # What do I find in org.iobserve.analysis.modelneo4j?
+Let's take a look at the most important classes that you will find in this package. 
+
 ## ModelProvider
+This class contains the logic to create, read, update or delete EObjects in the graph database. How it is used is discussed later in this article. The key features of this class are that it is generic, i.e. all types and subtypes of PCM components are generally treated the same.
 
 ## Graph
+Graph is a container class which includes the Neo4j graph database service on one hand and its storage path in the file system on the other hand.
 
 ## GraphLoader
+This class is responsible for loading graphs, initializing graphs with given models or creating new versions of a graph. The basis for these methods is a predefined structure on the file system.
 
 ## ModelProviderSynchronizer
 
+# Why it might also be worth to take a look at the tests for org.iobserve.analysis.modelneo4j
+## An example bookstore application
+## TestModelBuilder
 ## Existing test cases
 
 # How do I use all this?
