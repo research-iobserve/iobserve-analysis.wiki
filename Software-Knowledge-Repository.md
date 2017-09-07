@@ -1,6 +1,8 @@
-Until now, the analysis uses files to store information about the observed system. This has the disadvantage that when different analyses want to read and modify the information simultaneously, information might get lost or is overwritten. To solve this issue, we need a **knowledge repository** which is able to handle concurrent access and different versions of the system. We propose to use Neo4J to serialize and query the information.
+Until now, the analysis uses files to store information about the observed system. This has the disadvantage that when different analyses want to read and modify the information simultaneously, information might get lost or is overwritten. To solve this issue, we need a knowledge repository which is able to handle concurrent access and different versions of the system. This article presents a solution created by Lars Erik Blümke during the 2017 master project at Kiel University which uses Neo4j to serialize and query the information.
 
-# Development Goals
+# Development Log
+
+## Development Goals
 
 ### 1. Set up and Get Familiar with the Technologies to Be Used
 The goal is to gain a general idea of the technologies to be used. Inspect the Palladio metamodel and iObserve analysis, get familiar with Neo4J and set everything up. A small prototype (can be found [here](https://github.com/LarsBluemke/neo4j-repository-prototype)) was implemented to get familiar with Neo4J and to get a first impression of how models could be mapped to graphs. This prototype can be expanded in the future to test features in a small environment.
