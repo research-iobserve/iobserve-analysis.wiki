@@ -1,6 +1,28 @@
-Until now, the analysis uses files to store information about the observed system. This has the disadvantage that when different analyses want to read and modify the information simultaneously, information might get lost or is overwritten. To solve this issue, we need a knowledge repository which is able to handle concurrent access and different versions of the system. This article presents a solution created by Lars Erik Blümke during the 2017 master project at Kiel University which uses Neo4j to serialize and query the information.
+# Motivation
+Until now, the analysis has used files to store information about the observed system. This had the disadvantage that when different analyses wanted to read and modify the information simultaneously, information might got lost or was overwritten. To solve this issue, we needed a knowledge repository which was able to handle concurrent access and different versions of the system. This article presents a solution created by Lars Erik Blümke during the 2017 master project at Kiel University which uses Neo4j to serialize and query the information.
+
+# Neo4j
+Short introduction, dependency to neo4j, propose separate neo4j installation + browser visualisation for developers who continue developing the repository and need to debug the provider.
+
+# What do I find in org.iobserve.analysis.modelneo4j?
+## ModelProvider
+
+## Graph
+
+## GraphLoader
+
+## ModelProviderSynchronizer
+
+## Existing test cases
+
+# How do I use all this?
+
+## Using a model provider on an existing graph database to load, store or update PCM models
+
+## Setting up and initializing a brand new graph database for PCM models
 
 # Development Log
+This log was created during the implementation and documents the development process.
 
 ## Development Goals
 
@@ -23,7 +45,7 @@ The API shall provide access to the Neo4J graph database and provide an alternat
 ### 4. Test the API
 All operations finally provided by the API have to be tested to make sure they work as intended and, for example, do not damage the models.
 
-### Schedule
+## Schedule
 **Goals:**
 * 1.6. 
 ```diff
