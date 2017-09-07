@@ -30,7 +30,6 @@ All operations finally provided by the API have to be tested to make sure they w
 * 8.6. 
 ```diff 
 + Implement read with datatypes
-- Implement update, delete
 ```
 * 15.6. 
 ```diff 
@@ -63,15 +62,15 @@ All operations finally provided by the API have to be tested to make sure they w
 ```
 * 20.7.
 ```diff
-- Learn for exams (17.7. + 21.7.)
++ Learn for exams (17.7. + 21.7.)
 ```
 * 27.7.
 ```diff
-- Learn for exam (26.7.)
++ Learn for exam (26.7.)
 ```
 * 3.8. until 30.9.
 ```diff
-- Write tests
++ Write tests
 - Write wiki
-- Fix bugs
++ Fix bugs
 ```
