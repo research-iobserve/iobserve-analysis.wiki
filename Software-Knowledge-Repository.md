@@ -13,11 +13,11 @@ For getting a basic understanding of the knowledge repository and how it is work
 ## Set Up And Use the ModelProvider
 So how to get a ModelProvider and a Graph? You can always create a new ModelProvider with its constructor. The following code creates a new ModelProvider for the Repository component of the PCM:
 ```java
-ModelProvider<Repository> provider = new ModelProvider<>(graph);
+ModelProvider<Repository> modelProvider = new ModelProvider<>(graph);
 ```
 Note that you have to specify the type of the PCM component and the Graph where you want to store it to or read it from. The Repository component is the root of the PCM Repository model, so it contains everything what is contained in this model. However, you might just be interested in certain parts of a model and don't want to always read the whole thing. For example, instead of reading the whole Repository model, you maybe just want to read a certain OperationInterface. No Problem, just create a suitable ModelProvider:
 ```java
-ModelProvider<OperationInterface> provider = new ModelProvider<>(graph);
+ModelProvider<OperationInterface> modelProvider = new ModelProvider<>(graph);
 ```
 
 Depending on in which context you are using graph database you might have to perform different operations to set up and use the model providers.
