@@ -10,7 +10,7 @@ Short introduction, dependency to neo4j, propose separate neo4j installation + b
 ## Basic Components
 For getting a basic understanding of the knowledge repository and how it is working, we will introduce the basic components in this section. The goal of this implementation is to store PCM Ecore objects in a Neo4j graph database. So on the one hand we have the Neo4j graph database which is represented as a Graph object in the code and which we will simply reference to as a "Graph" in the following. On the other hand we have a class called ModelProvider which provides operations to create, read, update or delete PCM Ecore models in a Graph. A ModelProvider always belongs to exactly one Graph, whereas a Graph can be modified by an arbitrary number of ModelProviders.
 
-## Set Up And Use the ModelProvider
+## The ModelProvider
 So how to get a ModelProvider and a Graph? You can always create a new ModelProvider with its constructor. The following code creates a new ModelProvider for the Repository component of the PCM:
 ```java
 ModelProvider<Repository> modelProvider = new ModelProvider<>(graph);
@@ -19,8 +19,29 @@ Note that you have to specify the type of the PCM component and the Graph where 
 ```java
 ModelProvider<OperationInterface> modelProvider = new ModelProvider<>(graph);
 ```
-But where to get the Graph from? Well, it depends. With the pipe-and-filter architecture of iObserve's analysis there is a chance that a Graph has already been created earlier and is passed earlier to your stage or that you might even get an existing ModelProvider passed into your current stage as it was done LINK!!! here.
-If this is not the case and you are the lucky one to set up the database, don't worry. There is a class called GraphLoader which will make it easy for you to create a new Graph or initialize a Graph from an existing neo4j database directory on your harddrive.
+## The Graph
+But where to get the Graph from? Well, it depends. With the pipe-and-filter architecture of iObserve's analysis there is a chance that a Graph has already been created earlier and is passed to your stage or that you might even get an existing ModelProvider passed to your stage as it was done LINK!!! here.
+
+If this is not the case and you are the lucky one to set up the database, don't worry. There is a class called GraphLoader which will make it easy for you to get a Graph from an existing Neo4j database directory on your hard drive or to initialize a new Graph with a PCM Ecore model.
+
+As you already know, a Neo4j graph database is basically a folder on your file system. This implementation stores each of the 5 PCM models in its own graph database, i.e. in its own folder. Additionally different versions of each model are supported which are again stored in different graph databases, i.e. different folders. To keep all these different models and their versions ordered the GraphLoader class uses the following file system structure. An arbitrary root directory is passed via the constructor of the GraphLoader.
+```java
+GraphLoader graphLoader = new GraphLoader(new File("./basedir"));
+```
+In this base directory the GraphLoader will create subfolders for the different model types: basedir/repositorymodel, basedir/systemmodel, basedir/resourceenvironmentmodel and basedir/usagemodel. In such a subfolder the different versions of the particular model are stored in their Graph folder (which is their actual Neo4j database folder) named by the model type and the version, for example basedir/repositorymodel/repositorymodel_v1, basedir/repositorymodel/repositorymodel_v2, ... Note that these subfolders are only created when they are needed, i.e. when you call the appropriate method of the GraphLoader.
+
+If you want to create a brand new database or if you already have a database in one of the described folders you can load the Graph with the get...ModelGraph method, for example:
+```java
+Graph repositoryModelGraph = modelProvider.getRepositoryModelGraph();
+```
+If there are no Grpah folders in the repositorymodel folder yet, this method will create a new one and return its Graph. It will always return the highest version number graph.
+
+If you already have a PCM Ecore model and want to store it in a Graph, you can also use the initialize...ModelGraph method which will store the model in the Graph and return the Graph including the model:
+```java
+Repository repository = ...;
+Graph repositoryModelGraph = modelProvider.initializeRepositoryModelGraph(repository);
+```
+Note that in this case an existing model in the Graph's folder will be overwritten.
 
 Depending on in which context you are using graph database you might have to perform different operations to set up and use the model providers.
 
