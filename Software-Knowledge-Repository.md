@@ -4,7 +4,22 @@ Until now, the analysis has used files to store information about the observed s
 # Neo4j
 Short introduction, dependency to neo4j, propose separate neo4j installation + browser visualisation for developers who continue developing the repository and need to debug the provider.
 
-# What do I find in org.iobserve.analysis.modelneo4j?
+# Getting started
+## Basic Components
+For getting a basic understanding of the knowledge repository and how it is working, we will introduce the basic components in this section. The goal of this implementation is to store PCM Ecore objects in a Neo4j graph database. So on the one hand we have the Neo4j graph database which is represented as a Graph object in the code and which we will simply reference to as a "Graph" in the following. On the other hand we have a class called ModelProvider which provides operations to create, read, update or delete PCM Ecore models in a Graph. A ModelProvider always belongs to exactly one Graph, whereas a Graph can be modified by an arbitrary number of ModelProviders.
+
+## Set Up
+So how to get a ModelProvider and a Graph? You can always create a new ModelProvider with its constructor.
+
+
+Depending on in which context you are using graph database you might have to perform different operations to set up and use the model providers.
+
+## Using a model provider on an existing graph database to load, store or update PCM models
+If you are in the situation that you already have a graph to work with
+
+## Setting up and initializing a brand new graph database for PCM models
+
+# Implementation Details
 Let's take a look at the most important classes that you will find in this package. 
 
 ## ModelProvider
@@ -18,16 +33,10 @@ This class is responsible for loading graphs, initializing graphs with given mod
 
 ## ModelProviderSynchronizer
 
-# Why it might also be worth to take a look at the tests for org.iobserve.analysis.modelneo4j
+# Existing Tests for the Model Provider
 ## An example bookstore application
 ## TestModelBuilder
 ## Existing test cases
-
-# How do I use all this?
-
-## Using a model provider on an existing graph database to load, store or update PCM models
-
-## Setting up and initializing a brand new graph database for PCM models
 
 # Development Log
 This log was created during the implementation and documents the development process.
