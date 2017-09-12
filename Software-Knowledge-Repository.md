@@ -30,12 +30,10 @@ GraphLoader graphLoader = new GraphLoader(new File("./basedir"));
 ```
 In this base directory the GraphLoader will create subfolders for the different model types: basedir/repositorymodel, basedir/systemmodel, basedir/resourceenvironmentmodel and basedir/usagemodel. In such a subfolder the different versions of the particular model are stored in their Graph folder (which is their actual Neo4j database folder) named by the model type and the version, for example basedir/repositorymodel/repositorymodel_v1, basedir/repositorymodel/repositorymodel_v2, ... Note that these subfolders are only created when they are needed, i.e. when you call the appropriate method of the GraphLoader.
 
-If you want to create a brand new database or if you already have a database in one of the described folders you can load the Graph with the get...ModelGraph method, for example:
+If you want to create a brand new database or if you already have a database in one of the described folders you can load the Graph with the get...ModelGraph method. If there are no Graph folders in the repositorymodel folder yet, this method will create a new one and return its Graph. It will always return the highest version number Graph.
 ```java
 Graph repositoryModelGraph = modelProvider.getRepositoryModelGraph();
 ```
-If there are no Grpah folders in the repositorymodel folder yet, this method will create a new one and return its Graph. It will always return the highest version number graph.
-
 If you already have a PCM Ecore model and want to store it in a Graph, you can also use the initialize...ModelGraph method which will store the model in the Graph and return the Graph including the model:
 ```java
 Repository repository = ...;
