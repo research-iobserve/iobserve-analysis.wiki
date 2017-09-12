@@ -1,26 +1,19 @@
 # Motivation
 Until now, the analysis has used files to store information about the observed system. This had the disadvantage that when different analyses wanted to read and modify the information simultaneously, information might got lost or was overwritten. To solve this issue, we needed a knowledge repository which was able to handle concurrent access and different versions of the system. This article presents a solution created by Lars Blümke during the 2017 master project at Kiel University which uses Neo4j to serialize and query the information.
 
-# Palladio Component Model
+# Foundations
+## Palladio Component Model
 
-# Neo4j
+## Neo4j
 Short introduction, dependency to neo4j, propose separate neo4j installation + browser visualisation for developers who continue developing the repository and need to debug the provider.
 
 # Getting started
 ## Basic Components
 For getting a basic understanding of the knowledge repository and how it is working, we will introduce the basic components in this section. The goal of this implementation is to store PCM Ecore objects in a Neo4j graph database. So on the one hand we have the Neo4j graph database which is represented as a Graph object in the code and which we will simply reference to as a "Graph" in the following. On the other hand we have a class called ModelProvider which provides operations to create, read, update or delete PCM Ecore models in a Graph. A ModelProvider always belongs to exactly one Graph, whereas a Graph can be modified by an arbitrary number of ModelProviders.
 
-## The ModelProvider
-So how to get a ModelProvider and a Graph? You can always create a new ModelProvider with its constructor. The following code creates a new ModelProvider for the Repository component of the PCM:
-```java
-ModelProvider<Repository> modelProvider = new ModelProvider<>(graph);
-```
-Note that you have to specify the type of the PCM component and the Graph where you want to store it to or read it from. The Repository component is the root of the PCM Repository model, so it contains everything what is contained in this model. However, you might just be interested in certain parts of a model and don't want to always read the whole thing. For example, instead of reading the whole Repository model, you maybe just want to read a certain OperationInterface. No Problem, just create a suitable ModelProvider:
-```java
-ModelProvider<OperationInterface> modelProvider = new ModelProvider<>(graph);
-```
+
 ## The Graph
-But where to get the Graph from? Well, it depends. With the pipe-and-filter architecture of iObserve's analysis there is a chance that a Graph has already been created earlier and is passed to your stage or that you might even get an existing ModelProvider passed to your stage as it was done LINK!!! here.
+So how to get a Graph and a ModelProvider?  Well, it depends. With the pipe-and-filter architecture of iObserve's analysis there is a chance that a Graph has already been created earlier and is passed to your stage or that you might even get an existing ModelProvider passed to your stage as it was done LINK!!! here. In this case you can continue with the section about the ModelProvider.
 
 If this is not the case and you are the lucky one to set up the database, don't worry. There is a class called GraphLoader which will make it easy for you to get a Graph from an existing Neo4j database directory on your hard drive or to initialize a new Graph with a PCM Ecore model.
 
@@ -41,12 +34,16 @@ Graph repositoryModelGraph = modelProvider.initializeRepositoryModelGraph(reposi
 ```
 Note that in this case an existing model in the Graph's folder will be overwritten.
 
-Depending on in which context you are using graph database you might have to perform different operations to set up and use the model providers.
+## The ModelProvider
+As you should have a Graph by now, you can finally take a look at the most important component of this implementation, the ModelProvider. You can always create a new ModelProvider with its constructor. The following code creates a new ModelProvider for the Repository component of the PCM:
+```java
+ModelProvider<Repository> modelProvider = new ModelProvider<>(graph);
+```
+Note that you have to specify the type of the PCM component and the Graph where you want to store it to or read it from. The Repository component is the root of the PCM Repository model, so it contains everything what is contained in this model. However, you might just be interested in certain parts of a model and don't want to always read the whole thing. For example, instead of reading the whole Repository model, you maybe just want to read a certain OperationInterface. No Problem, just create a suitable ModelProvider:
+```java
+ModelProvider<OperationInterface> modelProvider = new ModelProvider<>(graph);
+```
 
-## Using a model provider on an existing graph database to load, store or update PCM models
-If you are in the situation that you already have a graph to work with
-
-## Setting up and initializing a brand new graph database for PCM models
 
 # Implementation Details
 Let's take a look at the most important classes that you will find in this package. 
