@@ -19,6 +19,8 @@ Note that you have to specify the type of the PCM component and the Graph where 
 ```java
 ModelProvider<OperationInterface> modelProvider = new ModelProvider<>(graph);
 ```
+But where to get the Graph from? Well, it depends. With the pipe-and-filter architecture of iObserve's analysis there is a chance that a Graph has already been created earlier and is passed earlier to your stage or that you might even get an existing ModelProvider passed into your current stage as it was done LINK!!! here.
+If this is not the case and you are the lucky one to set up the database, don't worry. There is a class called GraphLoader which will make it easy for you to create a new Graph or initialize a Graph from an existing neo4j database directory on your harddrive.
 
 Depending on in which context you are using graph database you might have to perform different operations to set up and use the model providers.
 
