@@ -1,8 +1,14 @@
 # Motivation
-Until now, the analysis has used files to store information about the observed system. This had the disadvantage that when different analyses wanted to read and modify the information simultaneously, information might got lost or was overwritten. To solve this issue, we needed a knowledge repository which was able to handle concurrent access and different versions of the system. This article presents a solution created by Lars Blümke during the 2017 master project at Kiel University which uses Neo4j to serialize and query the information.
+Until now, the analysis has used files to store information about the observed system. This had the disadvantage that when different analyses wanted to read and modify the information simultaneously, information might got lost or was overwritten. To solve this issue, we needed a knowledge repository which was able to handle concurrent access and different versions of the system. This article presents a solution created during the 2017 master project at Kiel University which uses Neo4j to serialize and query the information.
 
 # Foundations
 ## Palladio Component Model
+The Palladio Component Model which we will reference to as PCM in this article is a meta model for modelling component based software systems. It allows the modelling of different domains of a software system with different submodels. You can get more detailed information about it from its [developer's website](https://sdqweb.ipd.kit.edu/wiki/Palladio_Component_Model) or this [technical report](https://publikationen.bibliothek.kit.edu/1000022503). The different PCM submodels are:
+* Repository Model, which includes among others different components of a software system, their roles, interfaces between them and the signatures of interface methods.
+* System Model, which puts different components and their roles in concrete contexts. For example a component for placing orders in a webstore could be used in the context of private orders and also in the context of business orders.
+* Resource Environment Model, which includes different resource containers representing the available hardware components.
+* Allocation Model, which represents the actual allocation of those hardware components.
+* Usage Model, which represents use cases of the entire software system.
 
 ## Neo4j
 Short introduction, dependency to neo4j, propose separate neo4j installation + browser visualisation for developers who continue developing the repository and need to debug the provider.
