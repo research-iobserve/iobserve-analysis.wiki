@@ -12,7 +12,7 @@ The Palladio Component Model which we will reference to as PCM in this article i
 
 ## Neo4j
 Short introduction, dependency to neo4j, propose separate neo4j installation + browser visualisation for developers who continue developing the repository and need to debug the provider.
-Neo4j is a graph database which means that instead of tables like a relational database it uses labeled graphs to store your data. You can find more detailed information and tutorials on the [developer's website](https://neo4j.com/). Basically a Neo4j graph consists of nodes and directed edges which are called relationships in the context of Neo4j. Both can have multiple properties attached to them. Properties are key value pairs. Additionally, nodes can also have multiple labels attached to them. A label can be used to mark a certain role or a type.
+Neo4j is a graph database which means that instead of tables like a relational database it uses labeled graphs to store your data. You can find more detailed information and tutorials on the [developer's website](https://neo4j.com/). Basically a Neo4j graph consists of nodes and directed edges which are called relationships in the context of Neo4j. Both can have multiple properties attached to them. Properties are key value pairs. Additionally, nodes can also have multiple labels attached to them. A label can be used to mark a certain role or a type. Relationships always have to have a RelationshipType, which is a self defined enum of possible relations between nodes.
 
 In this project we used Neo4j 3.2.0 embedded in our Java application as described [here](https://neo4j.com/docs/java-reference/current/#tutorials-java-embedded). You can find the following line in the build.gradle file in the analysis root directory:
 ```gradle
@@ -69,15 +69,31 @@ When you have a ModelProvider, you can access the model with the provider's inte
 ```java
 OperationInterface readInter = modelProvider.readOnlyComponentById(OperationInterface.class, <id>);
 ```
-Note that the readOnly... methods are meant for read only access. That means they will not lock the graph for other model providers. A common workflow is to read a component from the graph database, modify it, and then update it in the graph database. Even though each individual operation on the database is transactional there is still a chance of lost updates if two ModelProviders read the same component from the database, modify the read component separately, and write the modified components back. Then the second ModelProvider would overwrite the changes of the first one. Therefore a ModelProvider's read... methods (without "only") will lock the database for other providers until a writing method (create/update/delete) has been called. Take care when you use which version, because using a read... method instead of a readOnly... method for read only purposes will cause a deadlock if you try to access the same database with a different ModelProvider afterwards.
+Note that the readOnly... methods are meant for read only access. That means they will not lock the Graph for other ModelProviders. A common workflow is to read a component from the Graph, modify it, and then update it in the Graph. Even though each individual operation on the Graph, i.e. the graph database, is transactional, there is still a chance of lost updates if two ModelProviders read the same component from the database, modify the read component separately, and write the modified components back. Then the second ModelProvider would overwrite the changes of the first one. Therefore a ModelProvider's read... methods (without "only") will lock the Graph for other providers until a writing method (create/update/delete) has been called. Take care when you use which version, because using a read... method instead of a readOnly... method for read only purposes will cause a deadlock if you try to access the same Graph with a different ModelProvider afterwards.
 
-These were the most important parts and their functionality for more infor
+These were the most important parts of this project and their functionality. For more information on the different methods or classes refer to the Javadoc or take a look at the source code. The general implementation concepts are described in the next section and might be helpful if you choose to look at the source code.
 
 # Implementation Details
-Let's take a look at the most important classes that you will find in this package. 
+This section describes the concepts behind the different components of the knowledge repository.
+
+## PcmRelationshipType
+To model PCM components and the references between them in the Graph, three RelationshipTypes have been implemented:
+* REFERENCES represents a simple relation between two objects
+* CONTAINS represents a containment relation between two objects
+* IS_TYPE indicates that a component references a datatype component
+
+## PCM To Neo4j Mapping
+To represent PCM models in the Graph the following mapping was defined:
+* An EObject is represented as a node, its EAttributes are represented as properties of the node and its concrete type (e.g. Repository, OperationInterface, ...) is represented as a label.
+* An EReference is represented as a relationship, the name of the EReference and its position (in a list of references) are stored as properties and additionally the RelationshipType stores if it is a containment (CONTAINS), a reference (REFERENCES) or a reference to a datatype (IS_TYPE).
 
 ## ModelProvider
-This class contains the logic to create, read, update or delete EObjects in the graph database. How it is used is discussed later in this article. The key features of this class are that it is generic, i.e. all types and subtypes of PCM components are generally treated the same.
+This class contains the logic to create, read, update or delete EObjects in the graph database. The key feature of this class is that it is generic, i.e. all types and subtypes of PCM components are generally treated the same. The class provides a number of public methods to interact with a Graph but generally there are just a few private core methods which are used by all public methods. They are:
+* createNodes
+* readNodes, takes a starting node and recursively reads all its contained nodes and the 
+* updateNodes
+* deleteComponentNodes
+* deleteComponentAndDatatypeNodes
 
 ## Graph
 Graph is a container class which includes the Neo4j graph database service on one hand and its storage path in the file system on the other hand.
