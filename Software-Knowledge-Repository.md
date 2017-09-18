@@ -20,11 +20,11 @@ compile 'org.neo4j:neo4j:3.2.0'
 ```
 
 If you continue working with Neo4j in this project, I recommend to also use the [Neo4j desktop application](https://neo4j.com/download/) which allows you to inspect the data in your database with an easy to use web interface which also provides a nice visualization of your graphs. Simply install the application, chose your database directory and open http://127.0.0.1:7474/ in your browser. If you choose to use the web interface you will also have to take a look at [Cypher](https://neo4j.com/online_training/graphdatabases/?aliId=IC8%3D) which is the query language for Neo4j graphs. For first steps
-```Cypher
+```cypher
 match (n) return n
 ```
 will return you all nodes and the relationships between them, while
-```Cypher
+```cypher
 match (n) detach delete n
 ```
 will delete all nodes and relationships from the graph.
@@ -65,7 +65,11 @@ Note that you have to specify the type of the PCM component and the Graph where 
 ```java
 ModelProvider<OperationInterface> modelProvider = new ModelProvider<>(graph);
 ```
-
+When you have a ModelProvider, you can access the model with the provider's interface methods. For example you could read an OperationInterface by its id:
+```java
+OperationInterface readInter = modelProvider.readOnlyComponentById(OperationInterface.class, <id>);
+```
+Note that the readOnly... methods are meant for read only access. That means they will not lock the graph for other model providers. A common workflow is to read a component from the graph database, modify it, and then update it in the graph database. Even though each individual operation on the database is transactional there is still a chance of lost updates if two ModelProviders read the same component from the database, modify the read component separately, and write the modified components back. Then the second ModelProvider would overwrite the changes of the first one. Therefore a ModelProvider's read... methods (without "only") will lock the database for other providers until a writing method (create/update/delete) has been called.
 
 # Implementation Details
 Let's take a look at the most important classes that you will find in this package. 
