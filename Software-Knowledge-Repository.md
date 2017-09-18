@@ -12,6 +12,22 @@ The Palladio Component Model which we will reference to as PCM in this article i
 
 ## Neo4j
 Short introduction, dependency to neo4j, propose separate neo4j installation + browser visualisation for developers who continue developing the repository and need to debug the provider.
+Neo4j is a graph database which means that instead of tables like a relational database it uses labeled graphs to store your data. You can find more detailed information and tutorials on the [developer's website](https://neo4j.com/). Basically a Neo4j graph consists of nodes and directed edges which are called relationships in the context of Neo4j. Both can have multiple properties attached to them. Properties are key value pairs. Additionally, nodes can also have multiple labels attached to them. A label can be used to mark a certain role or a type.
+
+In this project we used Neo4j 3.2.0 embedded in our Java application as described [here](https://neo4j.com/docs/java-reference/current/#tutorials-java-embedded). You can find the following line in the build.gradle file in the analysis root directory:
+```gradle
+compile 'org.neo4j:neo4j:3.2.0'
+```
+
+If you continue working with Neo4j in this project, I recommend to also use the [Neo4j desktop application](https://neo4j.com/download/) which allows you to inspect the data in your database with an easy to use web interface which also provides a nice visualization of your graphs. Simply install the application, chose your database directory and open http://127.0.0.1:7474/ in your browser. If you choose to use the web interface you will also have to take a look at [Cypher](https://neo4j.com/online_training/graphdatabases/?aliId=IC8%3D) which is the query language for Neo4j graphs. For first steps
+```Cypher
+match (n) return n
+```
+will return you all nodes and the relationships between them, while
+```Cypher
+match (n) detach delete n
+```
+will delete all nodes and relationships from the graph.
 
 # Getting started
 ## Basic Components
