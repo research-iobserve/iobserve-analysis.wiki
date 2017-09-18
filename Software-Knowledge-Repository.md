@@ -96,12 +96,17 @@ This class contains the logic to create, read, update or delete EObjects in the 
 * deleteComponentAndDatatypeNodes takes a starting node and recursively traverses through all containments and datatypes and deletes them. Additionally nodes which are not referenced from anywhere else are deleted. Deleting the datatype nodes was a more complex task which was realized with the three helper methods markAccessibleNodes, markDeletableNodes, deleteMarkedNodes because datatypes often reference to each other which results in circles.
 
 ## Graph
-Graph is a container class which includes the Neo4j graph database service on one hand and its storage path in the file system on the other hand.
+Graph is a container class which includes the Neo4j GraphDatabaseService on one hand and its storage path in the file system on the other hand. Additionally a shutdown hook for the GraphDatabaseService is registered to make sure that the database is always shut down correctly when the virtual machine exits.
 
 ## GraphLoader
-This class is responsible for loading graphs, initializing graphs with given models or creating new versions of a graph. The basis for these methods is a predefined structure on the file system.
+This class is responsible for loading graphs, initializing graphs with given models or creating new versions of a graph. The basis for these methods is a predefined structure on the file system as described in the previous section. The core are the private methods
+* cloneNewModelGraphVersion which takes the name of the model type directory, finds the highest current version number in that directory and copies the subdirectory with the highest version number to a new one with incremented version number. Finally it instantiates and returns a Graph from the new directory.
+* getModelGraphVersion which takes the name of the model type directory, finds the highest current version number in that directory and finally instantiates and returns a Graph from the subdirectory with the highest version number.
 
 ## ModelProviderSynchronizer
+This class implements a locking mechanism for Graphs to make sure that only one ModelProvider at a time is allowed to modify a certain Graph. It uses a static Map of Graphs to ModelProviders to store which ModelProvider currently has the lock of a certain Graph. It is called from the ModelProvider's methods and provides the two static methods
+* getLock, which takes a ModelProvider, gets its Graph and suspends if there is already another ModelProvider registered for that Graph in the map. Otherwise the passed ModelProvider is put to the map and the method exits.
+* releaseLock, which takes a ModelProvider, gets its Graph, removes it from the map if it was the one holding the lock and notifies a ModelProvider blocked on the given Graph.
 
 # Existing Tests for the Model Provider
 ## An example bookstore application
