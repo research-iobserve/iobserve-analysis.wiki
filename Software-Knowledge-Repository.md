@@ -109,9 +109,20 @@ This class implements a locking mechanism for Graphs to make sure that only one 
 * releaseLock, which takes a ModelProvider, gets its Graph, removes it from the map if it was the one holding the lock and notifies a ModelProvider blocked on the given Graph.
 
 # Existing Tests for the Model Provider
+All tests for the ModelProvider so far are developed using JUnit 4 and are working with small models to reduce unnecessary overhead. A common approach for many test cases was to write a model in to the graph database, then read it from the database and compare if the written model equals the read model.
+## Checking Equality of Ecore Models
+To check whether two EObjects are structurally equal the EMF provides the static method org.eclipse.emf.ecore.util.EcoreUtil.equals(EObject o1, EObject o2). This method internally uses a class called EqualityHelper to compare the objects. However, a this class was not perfect for this use case as a result of the following reasons:
+* As described above the EMF proxy resolving mechanism is not working with the knowledge repository yet, which resulted in problems when proxy object were compared.
+* Two lists of references of an EObject were compared entry by entry. For this reason they were only considered equal if they were in the same order. However, in the PCM there are unordered lists in some components. Debugging showed that these lists are of the type CDOObjectImpl$CDOStoreUnorderedEList<E> and that even though the database stores the order of a list no matter if its ordered or not, these lists could not be guaranteed to have the same order the written and the read model.
+To solve these issues a class called Neo4jEqulalityHelper was implemented which overwrites the original EqualityHelper and adapts to these problems:
+* The equals method for EObjects was overwritten and adapted in a way that for proxy nodes only the attributes have to be equal.
+* The equals method for Lists of EObjects was overwritten and adapted in a way that instead of comparing lists entry by entry, lists are now considered equal if for every entry in list 1 there is an equal entry in list 2.
+
 ## An example bookstore application
-## TestModelBuilder
+To test the ModelProvider with all different PCM models, an example model was created programmatically. A class called TestModelBuilder was used in the test cases to build a new models for every test case.
+
 ## Existing test cases
+So far there is a test class for every model of the five PCM models. Each class contains test cases for all methods of a ModelProvider's interface. However the so far only the readOnly... methods are tested. The synchronization with the ModelProviderSynchronzer is not tested explicitly yet.
 
 # Development Log
 This log was created during the implementation and documents the development process.
