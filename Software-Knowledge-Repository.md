@@ -121,8 +121,44 @@ To solve these issues a class called Neo4jEqulalityHelper was implemented which 
 ## An example bookstore application
 To test the ModelProvider with all different PCM models, an example model was created programmatically. A class called TestModelBuilder was used in the test cases to build a new models for every test case.
 
+The repository model contains the following components:
+* queryInputComponent, which is for the input of a search query to the bookstore
+* queryProcessingComponent, which is for processing and optimizing the entered search query
+* catalogSearchComponent, which is for the search in the catalog with a given query.
+* orderComponent, which includes the queryProcessingComponent the catalogSearchComponent
+* paymentComponent, which is for the payment of a chosen book
+All components provide and require different roles as you can see in the figure. Each role provides or requires a certain interface and every interface contains its method signatures.
+
+The system model contains the following assembly contexts:
+* queryInputContext, which is the context in which the queryInputComponent is used
+* businessOrderContext, which is a context for using the orderComponent for business customers
+* privateOrderContext, which is a context for using the orderComponent for private customers
+* paymentContext, which is the context for using the paymentComponent
+All contexts are connected with assembly connectors which also link the provided and required roles from the repository model to the connection.
+
+The resource environment model contains the following containers and linking resource:
+* user0815's MacBook, which is a client's machine
+* user0816's ThinkPad, which is also a client's machine
+* orderServer, which is a server of the bookstore operator
+* paymentServer, which is another server of the bookstore operator
+* lan-1, which is the network of the bookstore operator and links orderServer and paymentServer
+All components also have their specifications attached to them.
+
+The allocation model contains the following allocation contexts which link a hardware component to an execution context:
+* Allocation1_queryInputContext, which allocates user0815's MacBook for the queryInputContext
+* Allocation2_queryInputContext, which allocates user0816's ThinkPad for the queryInputContext
+* Allocation1_businessOrderContext, which allocates the orderServer for the businessOrderContext
+* Allocation2_privateOrderContext, which allocates the orderServer for the privateOrderContext
+* Allocation_paymentContext, which allocaten the paymentServer for the paymentContext
+
+The usage model finally contains the following actions in a single scenario behavior (Buy a book) in a single usage scenario (Usage scenario of user group 0):
+* Start, when the scenario starts.
+* getQueryCall, getPriceCall, withdrawCall, which all three link the called method signature, the provided role and the previous and following actions.
+* stopScenario, when the scenario stops
+Further specifications are attached to the usage scenario.
+
 ## Existing test cases
-So far there is a test class for every model of the five PCM models. Each class contains test cases for all methods of a ModelProvider's interface. However the so far only the readOnly... methods are tested. The synchronization with the ModelProviderSynchronzer is not tested explicitly yet.
+So far there is a test class for every model of the five PCM models. Each class contains test cases for all methods of a ModelProvider's interface. However the so far only the readOnly... methods are tested. The synchronization with the ModelProviderSynchronzer is not tested explicitly yet. If you read the previous section about the bookstore models you will also notice that in some test cases the models are modified in different ways (e.g. different payment methods, different allocations, ...)
 
 # Development Log
 This log was created during the implementation and documents the development process.
@@ -198,6 +234,6 @@ All operations finally provided by the API have to be tested to make sure they w
 * 3.8. until 30.9.
 ```diff
 + Write tests
-- Write wiki
++ Write wiki
 + Fix bugs
 ```
