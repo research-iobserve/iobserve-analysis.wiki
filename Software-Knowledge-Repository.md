@@ -28,6 +28,7 @@ will return you all nodes and the relationships between them, while
 match (n) detach delete n
 ```
 will delete all nodes and relationships from the graph.
+![hello world]([[images/softwareKnowledgeRepository/repositorymodelNeo4j.jpg]])
 
 # Getting started
 ## Basic Components
