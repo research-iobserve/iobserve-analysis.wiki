@@ -6,7 +6,7 @@ Until now, the analysis has used files to store information about the observed s
 The Palladio Component Model which we will reference to as PCM in this article is a meta model for modelling component based software systems. It allows the modelling of different domains of a software system with different submodels. You can get more detailed information about it from its [developer's website](https://sdqweb.ipd.kit.edu/wiki/Palladio_Component_Model) or this [technical report](https://publikationen.bibliothek.kit.edu/1000022503). The different PCM submodels are:
 * Repository Model, which includes different components of a software system, their roles, interfaces between them and the signatures of interface methods.
 * System Model, which puts different components and their roles in concrete contexts. For example a component for placing orders in a webstore could be used in the context of private orders placed by average customers and also in the context of business orders placed by companies.
-* Resource Environment Model, which includes different resource containers representing the available hardware components.
+* Resource Environment Model, which includes different resource containers representing the available hardware component
 * Allocation Model, which represents the actual allocation of these hardware components.
 * Usage Model, which represents use cases of the entire software system.
 
@@ -32,45 +32,44 @@ will delete all nodes and relationships from the graph.
 
 # Getting started
 ## Basic Components
-For getting a basic understanding of the knowledge repository and how it is working, we will introduce the basic components in this section. The goal of this implementation is to store PCM Ecore objects in a Neo4j graph database. So on the one hand we have the Neo4j graph database which is represented as a Graph object in the code and which we will simply reference to as a "Graph" in the following. On the other hand we have a class called ModelProvider which provides operations to create, read, update or delete PCM Ecore models in a Graph. A ModelProvider always belongs to exactly one Graph, whereas a Graph can be modified by an arbitrary number of ModelProviders.
+For getting a basic understanding of the knowledge repository and how it is working, we will introduce the basic components in this section. The goal of this implementation is to store PCM Ecore objects in a Neo4j graph database. So on the one hand we have the Neo4j graph database which is represented as a graph object in the code and which we will simply reference to as a "graph" in the following. On the other hand we have a class called model provider which provides operations to create, read, update or delete PCM Ecore models in a graph. A model provider always belongs to exactly one graph, whereas a graph can be modified by an arbitrary number of model providers.
 
+Depending on the context in which you are using the knowledge repository, for example in a filter in the pipe-and-filter architecture of the iObserve analysis, you might already have a graph or even a model provider (including a graph) passed to the stage you are developing. In other cases you will have to create new model provider and a new graph by yourself, or initialize a graph from a given Neo4j database directory on the file system. The following sections will describe the ways to create and use both, a model provider and a graph.
 
-## The Graph
-So how to get a Graph and a ModelProvider?  Well, it depends. With the pipe-and-filter architecture of iObserve's analysis there is a chance that a Graph has already been created earlier and is passed to your stage or that you might even get an existing ModelProvider passed to your stage as it was done LINK!!! here. In this case you can continue with the section about the ModelProvider.
+## The graph
+If you don't already have a graph, there is a class called graphLoader which will make it easy for you to get a graph from an existing Neo4j database directory on your hard drive, to create a new, empty graph in a directory on your harddrive, or to initialize a new graph with a PCM Ecore model you might have.
 
-If this is not the case and you are the lucky one to set up the database, don't worry. There is a class called GraphLoader which will make it easy for you to get a Graph from an existing Neo4j database directory on your hard drive or to initialize a new Graph with a PCM Ecore model.
-
-As you already know, a Neo4j graph database is basically a folder on your file system. This implementation stores each of the 5 PCM models in its own graph database, i.e. in its own folder. Additionally different versions of each model are supported which are again stored in different graph databases, i.e. different folders. To keep all these different models and their versions ordered the GraphLoader class uses the following file system structure. An arbitrary root directory is passed via the constructor of the GraphLoader.
+As you already know, a Neo4j graph database is basically a folder on your file system. This implementation stores each of the 5 PCM models in its own graph database, i.e. in its own folder. Additionally different versions of each model are supported which are again stored in different graph databases, i.e. different folders. To keep all these different models and their versions ordered, the graphLoader class uses the following file system structure. An arbitrary root directory is passed via the constructor of the graphLoader.
 ```java
-GraphLoader graphLoader = new GraphLoader(new File("./basedir"));
+graphLoader graphLoader = new graphLoader(new File("./basedir"));
 ```
-In this base directory the GraphLoader will create subfolders for the different model types: basedir/repositorymodel, basedir/systemmodel, basedir/resourceenvironmentmodel and basedir/usagemodel. In such a subfolder the different versions of the particular model are stored in their Graph folder (which is their actual Neo4j database folder) named by the model type and the version, for example basedir/repositorymodel/repositorymodel_v1, basedir/repositorymodel/repositorymodel_v2, ... Note that these subfolders are only created when they are needed, i.e. when you call the appropriate method of the GraphLoader.
+In this base directory the graphLoader will create subfolders for the different model types: basedir/repositorymodel, basedir/systemmodel, basedir/resourceenvironmentmodel and basedir/usagemodel. In such a subfolder the different versions of the particular model are stored in folders named by the model type and the version, for example basedir/repositorymodel/repositorymodel_v1, basedir/repositorymodel/repositorymodel_v2, ... Note that these subfolders are not created all at once initially, but only when they are needed, i.e. when you call the appropriate method of the graphLoader.
 
-If you want to create a brand new database or if you already have a database in one of the described folders you can load the Graph with the get...ModelGraph method. If there are no Graph folders in the repositorymodel folder yet, this method will create a new one and return its Graph. It will always return the highest version number Graph.
+If you want to create a brand new database or if you already have a database in one of the described folders you can load the graph with the get...Modelgraph method. If there are no graph folders in the repositorymodel folder yet, this method will create a new one and return its graph. It will always return the graph from the folder with the highest version number.
 ```java
-Graph repositoryModelGraph = modelProvider.getRepositoryModelGraph();
+graph repositoryModelgraph = grahLoader.getRepositoryModelgraph();
 ```
-If you already have a PCM Ecore model and want to store it in a Graph, you can also use the initialize...ModelGraph method which will store the model in the Graph and return the Graph including the model:
+If you already have a PCM Ecore model and want to store it in a graph, you can also use the initialize...Modelgraph method which will store the model in the graph and return the graph including the model:
 ```java
 Repository repository = ...;
-Graph repositoryModelGraph = modelProvider.initializeRepositoryModelGraph(repository);
+graph repositoryModelgraph = graphLoader.initializeRepositoryModelgraph(repository);
 ```
-Note that in this case an existing model in the Graph's folder will be overwritten.
+Note that in this case an existing model in the graph's folder will be overwritten.
 
-## The ModelProvider
-As you should have a Graph by now, you can finally take a look at the most important component of this implementation, the ModelProvider. You can always create a new ModelProvider with its constructor. The following code creates a new ModelProvider for the Repository component of the PCM:
+## The model provider
+As you should have a graph by now, you can finally take a look at the most important component of this implementation, the model provider. You can always create a new model provider with its constructor. The following code creates a new model provider for the Repository component of the PCM:
 ```java
-ModelProvider<Repository> modelProvider = new ModelProvider<>(graph);
+model provider<Repository> modelProvider = new model provider<>(graph);
 ```
-Note that you have to specify the type of the PCM component and the Graph where you want to store it to or read it from. The Repository component is the root of the PCM Repository model, so it contains everything what is contained in this model. However, you might just be interested in certain parts of a model and don't want to always read the whole thing. For example, instead of reading the whole Repository model, you maybe just want to read a certain OperationInterface. No Problem, just create a suitable ModelProvider:
+Note that you have to specify the type of the PCM component and the graph where you want to store it to or read it from. The Repository component is the root of the PCM Repository model, so it contains everything what is contained in this model. However, you might just be interested in certain parts of a model and don't want to always read the whole thing. For example, instead of reading the whole Repository model, you maybe just want to read a certain OperationInterface. No Problem, just create a suitable model provider:
 ```java
-ModelProvider<OperationInterface> modelProvider = new ModelProvider<>(graph);
+model provider<OperationInterface> modelProvider = new model provider<>(graph);
 ```
-When you have a ModelProvider, you can access the model with the provider's interface methods. For example you could read an OperationInterface by its id:
+When you have a model provider, you can access the model with the provider's interface methods. For example you could read an OperationInterface by its id:
 ```java
 OperationInterface readInter = modelProvider.readOnlyComponentById(OperationInterface.class, <id>);
 ```
-Note that the readOnly... methods are meant for read only access. That means they will not lock the Graph for other ModelProviders. A common workflow is to read a component from the Graph, modify it, and then update it in the Graph. Even though each individual operation on the Graph, i.e. the graph database, is transactional, there is still a chance of lost updates if two ModelProviders read the same component from the database, modify the read component separately, and write the modified components back. Then the second ModelProvider would overwrite the changes of the first one. Therefore a ModelProvider's read... methods (without "only") will lock the Graph for other providers until a writing method (create/update/delete) has been called. Take care when you use which version, because using a read... method instead of a readOnly... method for read only purposes will cause a deadlock if you try to access the same Graph with a different ModelProvider afterwards.
+Note that the readOnly... methods are meant for read only access. That means they will not lock the graph for other model providers. A common workflow is to read a component from the graph, modify it, and then update it in the graph. Even though each individual operation on the graph, i.e. the graph database, is transactional, there is still a chance of lost updates if two model providers read the same component from the database, modify the read component separately, and write the modified components back. Then the second model provider would overwrite the changes of the first one. Therefore a model provider's read... methods (without "only") will lock the graph for other providers until a writing method (create/update/delete) has been called. Take care when you use which version, because using a read... method instead of a readOnly... method for read only purposes will cause a deadlock if you try to access the same graph with a different model provider afterwards.
 
 These were the most important parts of this project and their functionality. For more information on the different methods or classes refer to the Javadoc or take a look at the source code. The general implementation concepts are described in the next section and might be helpful if you choose to look at the source code.
 
@@ -78,39 +77,39 @@ These were the most important parts of this project and their functionality. For
 This section describes the concepts behind the different components of the knowledge repository.
 
 ## PcmRelationshipType
-To model PCM components and the references between them in the Graph, three RelationshipTypes have been implemented:
+To model PCM components and the references between them in the graph, three RelationshipTypes have been implemented:
 * REFERENCES represents a simple relation between two objects
 * CONTAINS represents a containment relation between two objects
 * IS_TYPE indicates that a component references a datatype component
 
 ## PCM To Neo4j Mapping
-To represent PCM models in the Graph the following mapping was defined:
+To represent PCM models in the graph the following mapping was defined:
 * An EObject is represented as a node, its EAttributes are represented as properties of the node and its concrete type (e.g. Repository, OperationInterface, ...) is represented as a label.
 * An EReference is represented as a relationship, the name of the EReference and its position (in a list of references) are stored as properties and additionally the RelationshipType stores if it is a containment (CONTAINS), a reference (REFERENCES) or a reference to a datatype (IS_TYPE).
 
-## ModelProvider
-This class contains the logic to create, read, update or delete EObjects in the graph database. The key feature of this class is that it is generic, i.e. all types and subtypes of PCM components are generally treated the same. The class provides a number of public methods to interact with a Graph but generally there are just a few private core methods which are used by all public methods. They are:
-* createNodes, takes a PCM component (an EObject), creates a node for it and recursively creates nodes and relationships between them in the Graph for all containments of the component. If a referenced component is no containment but is representing a datatype in the PCM model, it is handled the same way. A referenced component which is neither a containment nor a datatype is also stored as a node but its references are not stored anymore. This is what we call a proxy node, because usually you would call the create method with the root component of a PCM model and all components which are neither containments nor datatypes are proxy components from different models. Additionally all nodes get a URI depending on its position from the root component, which is used for proxy nodes and in the updateNodes method. The recursion stops if a node which already exists in the Graph is reached.
+## model provider
+This class contains the logic to create, read, update or delete EObjects in the graph database. The key feature of this class is that it is generic, i.e. all types and subtypes of PCM components are generally treated the same. The class provides a number of public methods to interact with a graph but generally there are just a few private core methods which are used by all public methods. They are:
+* createNodes, takes a PCM component (an EObject), creates a node for it and recursively creates nodes and relationships between them in the graph for all containments of the component. If a referenced component is no containment but is representing a datatype in the PCM model, it is handled the same way. A referenced component which is neither a containment nor a datatype is also stored as a node but its references are not stored anymore. This is what we call a proxy node, because usually you would call the create method with the root component of a PCM model and all components which are neither containments nor datatypes are proxy components from different models. Additionally all nodes get a URI depending on its position from the root component, which is used for proxy nodes and in the updateNodes method. The recursion stops if a node which already exists in the graph is reached.
 * readNodes, takes a starting node and recursively reads all its contained nodes and possible datatype nodes from the graph. For each node that is read, an EObject of the particular type is created with the appropriate PCM factory method. For proxy nodes the proxy URI of the created EObject it explicitly set to the URI stored in the node. However the automatic proxy resolving as it is provided by the Eclipse Modeling Framework (EMF) does not work yet. This mechanism would automatically replace proxy Objects by their real counterparts when they were accessed directly. However, this whole mechanism is based on the storage of models in files as it is the default EMF serialization strategy and will not work with the Neo4j database. The recursion ends if a node is reached for which already an EObject has been initialized.
 * updateNodes, takes a component (an EObject) and the corresponding node and updates the node to match the possibly modified component. This method recursively traverses through all containments or datatypes of a component. For each new recursion call the node matching the next component is found from the nodes referenced from the current recursion's node with the URI every node got in the createNodeMethod. If no matching node could be found a new one is created with the createNodeMethod. Nodes that represent components which were removed are removed as well.
 * deleteComponentNodes takes a starting node and recursively traverses through all containments and deletes them.
 * deleteComponentAndDatatypeNodes takes a starting node and recursively traverses through all containments and datatypes and deletes them. Additionally nodes which are not referenced from anywhere else are deleted. Deleting the datatype nodes was a more complex task which was realized with the three helper methods markAccessibleNodes, markDeletableNodes, deleteMarkedNodes because datatypes often reference to each other which results in circles.
 
-## Graph
-Graph is a container class which includes the Neo4j GraphDatabaseService on one hand and its storage path in the file system on the other hand. Additionally a shutdown hook for the GraphDatabaseService is registered to make sure that the database is always shut down correctly when the virtual machine exits.
+## graph
+graph is a container class which includes the Neo4j graphDatabaseService on one hand and its storage path in the file system on the other hand. Additionally a shutdown hook for the graphDatabaseService is registered to make sure that the database is always shut down correctly when the virtual machine exits.
 
-## GraphLoader
+## graphLoader
 This class is responsible for loading graphs, initializing graphs with given models or creating new versions of a graph. The basis for these methods is a predefined structure on the file system as described in the previous section. The core are the private methods
-* cloneNewModelGraphVersion which takes the name of the model type directory, finds the highest current version number in that directory and copies the subdirectory with the highest version number to a new one with incremented version number. Finally it instantiates and returns a Graph from the new directory.
-* getModelGraphVersion which takes the name of the model type directory, finds the highest current version number in that directory and finally instantiates and returns a Graph from the subdirectory with the highest version number.
+* cloneNewModelgraphVersion which takes the name of the model type directory, finds the highest current version number in that directory and copies the subdirectory with the highest version number to a new one with incremented version number. Finally it instantiates and returns a graph from the new directory.
+* getModelgraphVersion which takes the name of the model type directory, finds the highest current version number in that directory and finally instantiates and returns a graph from the subdirectory with the highest version number.
 
-## ModelProviderSynchronizer
-This class implements a locking mechanism for Graphs to make sure that only one ModelProvider at a time is allowed to modify a certain Graph. It uses a static Map of Graphs to ModelProviders to store which ModelProvider currently has the lock of a certain Graph. It is called from the ModelProvider's methods and provides the two static methods
-* getLock, which takes a ModelProvider, gets its Graph and suspends if there is already another ModelProvider registered for that Graph in the map. Otherwise the passed ModelProvider is put to the map and the method exits.
-* releaseLock, which takes a ModelProvider, gets its Graph, removes it from the map if it was the one holding the lock and notifies a ModelProvider blocked on the given Graph.
+## model providerSynchronizer
+This class implements a locking mechanism for graphs to make sure that only one model provider at a time is allowed to modify a certain graph. It uses a static Map of graphs to model providers to store which model provider currently has the lock of a certain graph. It is called from the model provider's methods and provides the two static methods
+* getLock, which takes a model provider, gets its graph and suspends if there is already another model provider registered for that graph in the map. Otherwise the passed model provider is put to the map and the method exits.
+* releaseLock, which takes a model provider, gets its graph, removes it from the map if it was the one holding the lock and notifies a model provider blocked on the given graph.
 
 # Existing Tests for the Model Provider
-All tests for the ModelProvider so far are developed using JUnit 4 and are working with small models to reduce unnecessary overhead. A common approach for many test cases was to write a model in to the graph database, then read it from the database and compare if the written model equals the read model.
+All tests for the model provider so far are developed using JUnit 4 and are working with small models to reduce unnecessary overhead. A common approach for many test cases was to write a model in to the graph database, then read it from the database and compare if the written model equals the read model.
 ## Checking Equality of Ecore Models
 To check whether two EObjects are structurally equal the EMF provides the static method org.eclipse.emf.ecore.util.EcoreUtil.equals(EObject o1, EObject o2). This method internally uses a class called EqualityHelper to compare the objects. However, a this class was not perfect for this use case as a result of the following reasons:
 * As described above the EMF proxy resolving mechanism is not working with the knowledge repository yet, which resulted in problems when proxy object were compared.
@@ -120,7 +119,7 @@ To solve these issues a class called Neo4jEqulalityHelper was implemented which 
 * The equals method for Lists of EObjects was overwritten and adapted in a way that instead of comparing lists entry by entry, lists are now considered equal if for every entry in list 1 there is an equal entry in list 2.
 
 ## An example bookstore application
-To test the ModelProvider with all different PCM models, an example model was created programmatically. A class called TestModelBuilder was used in the test cases to build a new models for every test case.
+To test the model provider with all different PCM models, an example model was created programmatically. A class called TestModelBuilder was used in the test cases to build a new models for every test case.
 
 The repository model contains the following components:
 * queryInputComponent, which is for the input of a search query to the bookstore
@@ -163,7 +162,7 @@ The usage model finally contains the following actions in a single scenario beha
 Further specifications are attached to the usage scenario.
 
 ## Existing test cases
-So far there is a test class for every model of the five PCM models. Each class contains test cases for all methods of a ModelProvider's interface. However the so far only the readOnly... methods are tested. The synchronization with the ModelProviderSynchronzer is not tested explicitly yet. If you read the previous section about the bookstore models you will also notice that in some test cases the models are modified in different ways (e.g. different payment methods, different allocations, ...)
+So far there is a test class for every model of the five PCM models. Each class contains test cases for all methods of a model provider's interface. However the so far only the readOnly... methods are tested. The synchronization with the model providerSynchronzer is not tested explicitly yet. If you read the previous section about the bookstore models you will also notice that in some test cases the models are modified in different ways (e.g. different payment methods, different allocations, ...)
 
 # Development Log
 This log was created during the implementation and documents the development process.
@@ -181,7 +180,7 @@ In this step the main focus is on
 For this reason a mapping from model to graph must be defined and implemented. The implementation takes place on [this branch](https://github.com/research-iobserve/iobserve-analysis/tree/lbl-knowledgerepository). 
 
 ### 3. Design and Implementation of a Database API
-The API shall provide access to the Neo4J graph database and provide an alternative approach to the existing implementation which uses files to store the models and ModelProvider classes to access them. Key features of the new API will be:
+The API shall provide access to the Neo4J graph database and provide an alternative approach to the existing implementation which uses files to store the models and model provider classes to access them. Key features of the new API will be:
 1. CRUD Operations: The API shall provide basic [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) operations.
 2. Basic versioning: The database shall include the current version of the models as well as several modified version of this current models resulting from the analysis.
 3. Partial access: Instead of always having to read the complete model from the database, requesting single parts shall be possible.
