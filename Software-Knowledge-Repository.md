@@ -127,6 +127,7 @@ The repository model contains the following components:
 * catalogSearchComponent, which is for the search in the catalog with a given query.
 * orderComponent, which includes the queryProcessingComponent the catalogSearchComponent
 * paymentComponent, which is for the payment of a chosen book
+
 All components provide and require different roles as you can see in the figure. Each role provides or requires a certain interface and every interface contains its method signatures.
 
 The system model contains the following assembly contexts:
@@ -134,6 +135,7 @@ The system model contains the following assembly contexts:
 * businessOrderContext, which is a context for using the orderComponent for business customers
 * privateOrderContext, which is a context for using the orderComponent for private customers
 * paymentContext, which is the context for using the paymentComponent
+
 All contexts are connected with assembly connectors which also link the provided and required roles from the repository model to the connection.
 
 The resource environment model contains the following containers and linking resource:
@@ -142,6 +144,7 @@ The resource environment model contains the following containers and linking res
 * orderServer, which is a server of the bookstore operator
 * paymentServer, which is another server of the bookstore operator
 * lan-1, which is the network of the bookstore operator and links orderServer and paymentServer
+
 All components also have their specifications attached to them.
 
 The allocation model contains the following allocation contexts which link a hardware component to an execution context:
@@ -155,6 +158,7 @@ The usage model finally contains the following actions in a single scenario beha
 * Start, when the scenario starts.
 * getQueryCall, getPriceCall, withdrawCall, which all three link the called method signature, the provided role and the previous and following actions.
 * stopScenario, when the scenario stops
+
 Further specifications are attached to the usage scenario.
 
 ## Existing test cases
