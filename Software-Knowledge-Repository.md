@@ -128,7 +128,7 @@ The repository model contains the following components:
 * catalogSearchComponent, which is for the search in the catalog with a given query.
 * orderComponent, which includes the queryProcessingComponent the catalogSearchComponent
 * paymentComponent, which is for the payment of a chosen book
-![Repository model of the bookstore application](/images/softwareKnowledgeRepository/repositorymodel.jpg)
+[[/images/softwareKnowledgeRepository/repositorymodel.jpg|Repository model of the bookstore application]]
 All components provide and require different roles as you can see in the figure. Each role provides or requires a certain interface and every interface contains its method signatures.
 
 The system model contains the following assembly contexts:
@@ -136,7 +136,7 @@ The system model contains the following assembly contexts:
 * businessOrderContext, which is a context for using the orderComponent for business customers
 * privateOrderContext, which is a context for using the orderComponent for private customers
 * paymentContext, which is the context for using the paymentComponent
-
+[[/images/softwareKnowledgeRepository/systemmodel.jpg|System model of the bookstore application]]
 All contexts are connected with assembly connectors which also link the provided and required roles from the repository model to the connection.
 
 The resource environment model contains the following containers and linking resource:
@@ -145,7 +145,7 @@ The resource environment model contains the following containers and linking res
 * orderServer, which is a server of the bookstore operator
 * paymentServer, which is another server of the bookstore operator
 * lan-1, which is the network of the bookstore operator and links orderServer and paymentServer
-
+[[/images/softwareKnowledgeRepository/resourceenvironmentmodel.jpg|Resource environment model of the bookstore application]]
 All components also have their specifications attached to them.
 
 The allocation model contains the following allocation contexts which link a hardware component to an execution context:
@@ -154,12 +154,12 @@ The allocation model contains the following allocation contexts which link a har
 * Allocation1_businessOrderContext, which allocates the orderServer for the businessOrderContext
 * Allocation2_privateOrderContext, which allocates the orderServer for the privateOrderContext
 * Allocation_paymentContext, which allocaten the paymentServer for the paymentContext
-
+[[/images/softwareKnowledgeRepository/allocationmodel.jpg|Allocation model of the bookstore application]]
 The usage model finally contains the following actions in a single scenario behavior (Buy a book) in a single usage scenario (Usage scenario of user group 0):
 * Start, when the scenario starts.
 * getQueryCall, getPriceCall, withdrawCall, which all three link the called method signature, the provided role and the previous and following actions.
 * stopScenario, when the scenario stops
-
+[[/images/softwareKnowledgeRepository/usagemodel.jpg|Usage model of the bookstore application]]
 Further specifications are attached to the usage scenario.
 
 ## Existing test cases
