@@ -4,22 +4,23 @@ Until now, the analysis has used files to store information about the observed s
 # Foundations
 ## Palladio Component Model
 The Palladio Component Model which we will reference to as PCM in this article is a meta model for modelling component based software systems. It allows the modelling of different domains of a software system with different submodels. You can get more detailed information about it from its [developer's website](https://sdqweb.ipd.kit.edu/wiki/Palladio_Component_Model) or this [technical report](https://publikationen.bibliothek.kit.edu/1000022503). The different PCM submodels are:
-* Repository Model, which includes among others different components of a software system, their roles, interfaces between them and the signatures of interface methods.
-* System Model, which puts different components and their roles in concrete contexts. For example a component for placing orders in a webstore could be used in the context of private orders and also in the context of business orders.
+* Repository Model, which includes different components of a software system, their roles, interfaces between them and the signatures of interface methods.
+* System Model, which puts different components and their roles in concrete contexts. For example a component for placing orders in a webstore could be used in the context of private orders placed by average customers and also in the context of business orders placed by companies.
 * Resource Environment Model, which includes different resource containers representing the available hardware components.
-* Allocation Model, which represents the actual allocation of those hardware components.
+* Allocation Model, which represents the actual allocation of these hardware components.
 * Usage Model, which represents use cases of the entire software system.
 
 ## Neo4j
-Short introduction, dependency to neo4j, propose separate neo4j installation + browser visualisation for developers who continue developing the repository and need to debug the provider.
 Neo4j is a graph database which means that instead of tables like a relational database it uses labeled graphs to store your data. You can find more detailed information and tutorials on the [developer's website](https://neo4j.com/). Basically a Neo4j graph consists of nodes and directed edges which are called relationships in the context of Neo4j. Both can have multiple properties attached to them. Properties are key value pairs. Additionally, nodes can also have multiple labels attached to them. A label can be used to mark a certain role or a type. Relationships always have to have a RelationshipType, which is a self defined enum of possible relations between nodes.
 
-In this project we used Neo4j 3.2.0 embedded in our Java application as described [here](https://neo4j.com/docs/java-reference/current/#tutorials-java-embedded). You can find the following line in the build.gradle file in the analysis root directory:
+In this project we used Neo4j 3.2.0 embedded in our Java application as described [here](https://neo4j.com/docs/java-reference/current/#tutorials-java-embedded). You can find the following line in the build.gradle file in the analysis root directory to import the Neo4j dependency:
 ```gradle
 compile 'org.neo4j:neo4j:3.2.0'
 ```
 
-If you continue working with Neo4j in this project, I recommend to also use the [Neo4j desktop application](https://neo4j.com/download/) which allows you to inspect the data in your database with an easy to use web interface which also provides a nice visualization of your graphs. Simply install the application, chose your database directory and open http://127.0.0.1:7474/ in your browser. If you choose to use the web interface you will also have to take a look at [Cypher](https://neo4j.com/online_training/graphdatabases/?aliId=IC8%3D) which is the query language for Neo4j graphs. For first steps
+If you continue working with Neo4j in this project, I recommend to also use the [Neo4j desktop application](https://neo4j.com/download/) which allows you to inspect the data in your database with an easy to use web interface which also provides a nice visualization of your graphs as you can see in the picture.
+[[/images/softwareKnowledgeRepository/repositorymodelNeo4j.jpg|Neo4j web based graph visualization]]
+To use it, simply install the application, chose your database directory and open http://127.0.0.1:7474/ in your browser. If you choose to use the web interface you will also have to take a look at [Cypher](https://neo4j.com/online_training/graphdatabases/?aliId=IC8%3D) which is the query language for Neo4j graphs. For first steps
 ```cypher
 match (n) return n
 ```
@@ -28,7 +29,6 @@ will return you all nodes and the relationships between them, while
 match (n) detach delete n
 ```
 will delete all nodes and relationships from the graph.
-[[/images/softwareKnowledgeRepository/repositorymodelNeo4j.jpg|dfdskfjghsdfg]]
 
 # Getting started
 ## Basic Components
