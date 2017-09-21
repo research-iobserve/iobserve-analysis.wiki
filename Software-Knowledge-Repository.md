@@ -128,7 +128,7 @@ The repository model contains the following components:
 * catalogSearchComponent, which is for the search in the catalog with a given query.
 * orderComponent, which includes the queryProcessingComponent the catalogSearchComponent
 * paymentComponent, which is for the payment of a chosen book
-
+![Repository model of the bookstore application](/images/softwareKnowledgeRepository/repositorymodel.jpg)
 All components provide and require different roles as you can see in the figure. Each role provides or requires a certain interface and every interface contains its method signatures.
 
 The system model contains the following assembly contexts:
