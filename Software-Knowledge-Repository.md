@@ -4,7 +4,7 @@ Until now, the analysis has used files to store information about the observed s
 # Foundations
 ## Palladio Component Model
 The Palladio Component Model which we will reference to as PCM in this article is a meta model for modelling component based software systems. It allows the modelling of different domains of a software system with different submodels. You can get more detailed information about it from its [developer's website](https://sdqweb.ipd.kit.edu/wiki/Palladio_Component_Model) or this [technical report](https://publikationen.bibliothek.kit.edu/1000022503). The different PCM submodels are:
-* **Repository** model, which includes different components of a software system, their roles, interfaces between them and the signatures of interface methods.
+* **Repository model**, which includes different components of a software system, their roles, interfaces between them and the signatures of interface methods.
 * **System model**, which puts different components and their roles in concrete contexts. For example a component for placing orders in a webstore could be used in the context of private orders placed by average customers and also in the context of business orders placed by companies.
 * **Resource environment model**, which includes different resource containers representing the available hardware components.
 * **Allocation model**, which represents the actual allocation of these hardware components.
