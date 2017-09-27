@@ -94,7 +94,7 @@ This class contains the logic to create, read, update or delete EObjects in the 
 * **updateNodes**, which takes a component (an EObject) and the corresponding node and updates the node to match the possibly modified component. This method recursively traverses through all containments or datatypes of a component. For each new recursion call the node matching the next component is found from the nodes referenced from the current recursion's node with the URI every node got in the createNodeMethod. If no matching node could be found, a new one is created with the createNodeMethod. Nodes that represent components which were removed are removed as well.
 * **deleteComponentNodes**, which takes a starting node and recursively traverses through all containments and deletes them.
 * **deleteComponentAndDatatypeNodes**, which takes a starting node and recursively traverses through all containments and datatypes and deletes them. Additionally nodes which are not referenced from anywhere else are deleted. Deleting the datatype nodes is a more complex task which was realized with the three helper methods markAccessibleNodes, markDeletableNodes, deleteMarkedNodes because datatypes often reference to each other which results in circles.
-[[/images/softwareKnowledgeRepository/proxyproblem.jpg|Proxy resolving problem]]
+[[/images/softwareKnowledgeRepository/proxyproblem.jpg|System model of the bookstore application]]
 ## Graph
 Graph is a container class, which includes the Neo4j GraphDatabaseService object on one hand and its storage path in the file system on the other hand. Additionally a shutdown hook for the GraphDatabaseService is registered to make sure that the database is always shut down correctly when the virtual machine exits.
 
