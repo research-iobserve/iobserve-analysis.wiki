@@ -25,5 +25,5 @@
 * [Software Knowledge Repository](Software-Knowledge-Repository) (Lars Blümke, Kiel)
 * [Integration of the Deployment Visualization and Analysis](Integration-of-the-Deployment-Visualization-and-Analysis) (Josefine Wegert, Kiel)
 * [User Behavior Detection with XMeans for PCM] (David, Peter)
-* [Knowledge-Driven User Behavior Model Extraction for iObserve](http://eprints.uni-kiel.de/38825/) (Christoph Dornieden)
+* [Knowledge-Driven User Behavior Model Extraction for iObserve](http://eprints.uni-kiel.de/38825/) (Christoph Dornieden, Kiel)
 
