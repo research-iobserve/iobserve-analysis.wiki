@@ -21,6 +21,7 @@
 ### Active
 
 * Comparison of user behavior aggregation approaches (Marc Adolf, Reiner Jung, Kiel)
+* Observation of dataflow and content (Eric Schmieders, Robert Heinrich, Reiner Jung, Marc Adolf, Essen, Karlsruhe, Kiel)
 
 ### Completed
 
