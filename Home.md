@@ -5,7 +5,7 @@
 ## Projects and Initiatives
 
 * [Kiel Master Project SS 17](Kiel-Master-Project-SS17)
-* [Kiel Master Project WS 17](Kiel-Master-Project-WS-17)
+* [Kiel Master Project WS 17](Kiel-Master-Project-WS17)
 
 ## Assignments and Projects
 
@@ -20,7 +20,7 @@
 
 ### Active
 
-* Comparison of user behavior aggregation approaches
+* Comparison of user behavior aggregation approaches (Marc Adolf, Reiner Jung, Kiel)
 
 ### Completed
 
