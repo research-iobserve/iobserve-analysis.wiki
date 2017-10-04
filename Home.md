@@ -28,7 +28,7 @@
 * [Integration of the Deployment Visualization and Analysis](Integration-of-the-Deployment-Visualization-and-Analysis) (Josefine Wegert, Kiel)
 * [User Behavior Detection with XMeans for PCM] (David Peter, Karlsruhe)
 * [Knowledge-Driven User Behavior Model Extraction for iObserve](http://eprints.uni-kiel.de/38825/) (Christoph Dornieden, Kiel)
-* [Automated Cloud-to-Cloud Migration of Distributed Sofware Systems for Privacy Compliance] (Philipp Weimann, Karlsruhe)
-* [Design Space Exploration for Adaptation Planning in Cloud-based Applications] (Tobias Pöppke, Karlsruhe)
-* [Specifying and Maintaining the Correspondence between Architecture Models and Run-time Observations] (Alessandro Giusa, Karlsruhe)
+* [Automated Cloud-to-Cloud Migration of Distributed Sofware Systems for Privacy Compliance]() (Philipp Weimann, Karlsruhe)
+* [Design Space Exploration for Adaptation Planning in Cloud-based Applications]() (Tobias Pöppke, Karlsruhe)
+* [Specifying and Maintaining the Correspondence between Architecture Models and Run-time Observations]() (Alessandro Giusa, Karlsruhe)
 
