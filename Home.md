@@ -1,2 +1,29 @@
+== Developing for iObserve ==
 * [Eclipse setup configuration for the iObserve project](Eclipse-Setup-for-iObserve)
 * [Build instructions for the iObserve analysis](Setup-the-Build-System)
+
+== Projects and Initiatives ==
+
+* [Kiel Master Project SS 17](Kiel-Master-Project-SS17)
+* [Kiel Master Project WS 17](Kiel-Master-Project-WS-17)
+
+== Open Assignments ==
+
+* [Collection of Allocation and Resource Utilization via SNMP](Collection-of-Allocation-and-Resource-Utilization-via-SNMP)
+* [Computation and Visualization of Planning Alternatives in the Adaptation in iObserve](Computation-and-Visualization-of-Planning-Alternatives-in-the-Adaptation-in-iObserve)
+* [Computation of Execution Plans to translate Planning Alternatives to the Software State](Computation-of-Execution-Plans-to-translate-Planning-Alternatives-to-the-Software-State)
+* [Create a Shell and a Shared Modular Visulization for the single Visualization Microservices](Create-a-Shell-and-a-Shared-Modular-Visulization-for-the-single-Visualization-Microservices)
+* [Extend the Visualization (Planning, Forecasting, Behavior Mixes)](Extend-the-Visualization-(Planning,-Forecasting,-Behavior-Mixes))
+* [Refactoring and Modernization of the Behavior Analysis](Refactoring-and-Modernization-of-the-Behavior-Analysis)
+
+== Active Assignments ==
+
+*
+
+== Completed Assignments ==
+
+* [Software Knowledge Repository](Software-Knowledge-Repository) (Lars Blümke, Kiel)
+* [Integration of the Deployment Visualization and Analysis](Integration-of-the-Deployment-Visualization-and-Analysis) (Josefine Wegert, Kiel)
+* [User Behavior Detection with XMeans for PCM] (David, Peter)
+* [Knowledge-Driven User Behavior Model Extraction for iObserve](http://eprints.uni-kiel.de/38825/) (Christoph Dornieden)
+
