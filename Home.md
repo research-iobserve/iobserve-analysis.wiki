@@ -5,7 +5,7 @@
 ## Projects and Initiatives
 
 * [Kiel Master Project SS 17](Kiel-Master-Project-SS17)
-* [Kiel Master Project WS 17](Kiel-Master-Project-WS17)
+* [Kiel Master Project WS 17/18](Kiel-Master-Project-WS1718)
 
 ## Assignments and Projects
 
