@@ -14,7 +14,7 @@
 * [Collection of Allocation and Resource Utilization via SNMP](Collection-of-Allocation-and-Resource-Utilization-via-SNMP)
 * [Computation and Visualization of Planning Alternatives in the Adaptation in iObserve](Computation-and-Visualization-of-Planning-Alternatives-in-the-Adaptation-in-iObserve)
 * [Computation of Execution Plans to translate Planning Alternatives to the Software State](Computation-of-Execution-Plans-to-translate-Planning-Alternatives-to-the-Software-State)
-* [Integrate-iObserve-Visualizations-with-the-ExplorViz-Shell](Integrate-iObserve-Visualizations-with-the-ExplorViz-Shell)
+* [Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend](Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend)
 * [Extend the Visualization (Planning, Forecasting, Behavior Mixes)](Extend-the-Visualization-(Planning,-Forecasting,-Behavior-Mixes))
 * [Refactoring and Modernization of the Behavior Analysis](Refactoring-and-Modernization-of-the-Behavior-Analysis)
 
