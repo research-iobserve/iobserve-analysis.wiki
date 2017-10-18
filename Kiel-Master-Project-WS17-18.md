@@ -38,5 +38,5 @@ The task assignments will be made in our second meeting.
 - [[Refactoring and Modernization of the Behavior Analysis | https://github.com/research-iobserve/iobserve-analysis/wiki/Refactoring-and-Modernization-of-the-Behavior-Analysis ]]
 - [[Computation and Visualization of Planning Alternatives in the Adaptation in iObserve | https://github.com/research-iobserve/iobserve-analysis/wiki/Computation-and-Visualization-of-Planning-Alternatives-in-the-Adaptation-in-iObserve ]]
 - [[Computation of Execution Plans to translate Planning Alternatives to the Software State | https://github.com/research-iobserve/iobserve-analysis/wiki/Computation-of-Execution-Plans-to-translate-Planning-Alternatives-to-the-Software-State]]
-- [[Integrate-iObserve-Visualizations-with-the-ExplorViz-Shell| https://github.com/research-iobserve/iobserve-analysis/wiki/Integrate-iObserve-Visualizations-with-the-ExplorViz-Shell]]
+- [[Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend| https://github.com/research-iobserve/iobserve-analysis/wiki/Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend]]
 - [[Collection of Allocation and Resource Utilization via SNMP| https://github.com/research-iobserve/iobserve-analysis/wiki/Collection-of-Allocation-and-Resource-Utilization-via-SNMP]]
