@@ -12,5 +12,9 @@ https://github.com/research-iobserve/iobserve-analysis <br>
 https://github.com/research-iobserve/iobserve-ui-deployment <br>
 https://github.com/research-iobserve/iobserve-ui-user-behavior <br>
 
+## Contact persons
+* Marc Adolf (mad@informatik.uni-kiel.de)
+* Christian Zirkelbach (czi@informatik.uni-kiel.de)
+
 # Documentation
 Write me :)
