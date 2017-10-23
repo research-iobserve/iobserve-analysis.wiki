@@ -4,7 +4,6 @@
 
 ## Projects and Initiatives
 
-* [Kiel Master Project SS 17](Kiel-Master-Project-SS17)
 * [Kiel Master Project WS 17/18](Kiel-Master-Project-WS17-18)
 
 ## Assignments and Projects
@@ -23,6 +22,9 @@
 * Comparison of user behavior aggregation approaches (Marc Adolf, Reiner Jung, Kiel)
 * Observation of dataflow and content (Eric Schmieders, Robert Heinrich, Reiner Jung, Marc Adolf, Essen, Karlsruhe, Kiel)
 * Visualization integration into ExplorViz (Christian Zirkelbach, Kiel)
+
+### Finished Projects
+* [Kiel Master Project SS 17](Kiel-Master-Project-SS17)
 
 ### Completed
 
