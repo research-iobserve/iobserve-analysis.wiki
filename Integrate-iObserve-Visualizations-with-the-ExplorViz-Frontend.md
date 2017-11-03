@@ -5,9 +5,13 @@ Since starting one ofter one and switching between them is a tedious task, this 
 Since one of our long term goals is to integrate iObserve and ExplorViz, we want to use the Frontend provided by [ExplorViz](https://github.com/ExplorViz/explorviz-ui-frontend) for this task.
 At the end, a (configurable) starting process, service discovery and circuit breakers should also possible.
 
+Two major scenarios are interesting for this task:
+* Embedding iObserve (-Visualization) in the ExplorViz-Frontend with minimal intrusion
+* Employing ExplorViz Visualization with iObserve-Data, e.g. monitoring data  
+
 ## Related Repositories 
 https://github.com/ExplorViz/explorviz-ui-frontend <br>
-https://github.com/ExplorViz/explorviz-ui-backend <br>
+https://github.com/ExplorViz/explorviz-backend <br>
 https://github.com/research-iobserve/iobserve-analysis <br>
 https://github.com/research-iobserve/iobserve-ui-deployment <br>
 https://github.com/research-iobserve/iobserve-ui-user-behavior <br>
