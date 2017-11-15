@@ -10,7 +10,7 @@
 
 ### Open
 
-* [Collection of Allocation and Resource Utilization via SNMP](Collection-of-Allocation-and-Resource-Utilization-via-SNMP)
+
 * [Computation and Visualization of Planning Alternatives in the Adaptation in iObserve](Computation-and-Visualization-of-Planning-Alternatives-in-the-Adaptation-in-iObserve)
 * [Computation of Execution Plans to translate Planning Alternatives to the Software State](Computation-of-Execution-Plans-to-translate-Planning-Alternatives-to-the-Software-State)
 * [Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend](Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend)
@@ -22,6 +22,7 @@
 * Comparison of user behavior aggregation approaches (Marc Adolf, Reiner Jung, Kiel)
 * Observation of dataflow and content (Eric Schmieders, Robert Heinrich, Reiner Jung, Marc Adolf, Essen, Karlsruhe, Kiel)
 * Visualization integration into ExplorViz (Christian Zirkelbach, Kiel)
+* [Collection of Allocation and Resource Utilization via SNMP](Collection-of-Allocation-and-Resource-Utilization-via-SNMP) (jre, Kiel)
 
 ### Finished Projects
 * [Kiel Master Project SS 17](Kiel-Master-Project-SS17)
