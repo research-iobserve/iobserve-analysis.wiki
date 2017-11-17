@@ -10,7 +10,7 @@
 
 ### Open
 
-
+* [Generic SLA Checking in Analysis and Planning](Generic-SLA-Checking-in-Analysis-and-Planning)
 * [Computation and Visualization of Planning Alternatives in the Adaptation in iObserve](Computation-and-Visualization-of-Planning-Alternatives-in-the-Adaptation-in-iObserve)
 * [Computation of Execution Plans to translate Planning Alternatives to the Software State](Computation-of-Execution-Plans-to-translate-Planning-Alternatives-to-the-Software-State)
 * [Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend](Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend)
