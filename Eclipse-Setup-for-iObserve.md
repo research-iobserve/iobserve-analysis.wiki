@@ -25,7 +25,7 @@ To start the configuration: Start Eclipse and open the **Preferences** page (**W
 
 Unfold the **Java Code Style** option and then **Clean Up**. This will open the clean up form in the dialog.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-clean-up.png" width="100%" alt="Clean Up">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/iobserve-clean-up.png" width="100%" alt="Clean Up">
 
 * Now click on the **Import...**-button under **Active - Profile**. This brings up a file dialog.
 * Select in the file dialog the `iobserve-eclipse-cleanup.xml` in the **iobserve directory**.
@@ -36,7 +36,7 @@ Unfold the **Java Code Style** option and then **Clean Up**. This will open the 
 
 Unfold the **Java Code Style** option and then **Formatter**. This will open the formatter form in the dialog.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-formatter.png" width="100%" alt="Formatter">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/iobserve-formatter.png" width="100%" alt="Formatter">
 
 * Now click on the **Import...**-button under **Active - Profile**. This brings up a file dialog.
 * Select in the file dialog the `iobserve-eclipse-formatter.xml` in the **iobserve directory**.
@@ -49,7 +49,7 @@ Save actions are applied to the content while saving the file. the are setup in 
 
 Unfold the **Java Editor** option and select **Save Actions**.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-save-actions.png" width="100%" alt="Save Actions">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/iobserve-save-actions.png" width="100%" alt="Save Actions">
 
 * Check **Perform the selection actions on save**
 * Check **Format source code**
@@ -60,29 +60,29 @@ The result should look like in the image above.
 
 * Click on the **Configure...***-button right of the list of additional actions. This brings up the save action configuration.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-code-organizing.png" width="100%" alt="Code Organizing">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/iobserve-code-organizing.png" width="100%" alt="Code Organizing">
 
 * Select the tab **Code Organizing**
 * Select the options as displayed in the picture (above).
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-code-style.png" width="100%" alt="Code Style">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/iobserve-code-style.png" width="100%" alt="Code Style">
 
 * Select the tab **Code Style**
 * Select the options as displayed in the picture.
 
 Note that we force the setting of final modifiers everywhere. This has two advantages. First, it indicates to the reader that this property, parameter and variable is not modified, i.e., no new object is assigned to it. This increases code readability. Second, it hinders programmers to modify properties accidentally or in case they should be modifiable, shows that there is some mix up somewhere else in the code. You may also consulte the checkstyle manual on this property.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-member-access.png" width="100%" alt="Member Access">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/iobserve-member-access.png" width="100%" alt="Member Access">
 
 * Select the tab **Member Access**
 * Select the options as displayed in the picture.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-missing-code.png" width="100%" alt="Missing Code">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/iobserve-missing-code.png" width="100%" alt="Missing Code">
 
 * Select the tab **Missing Code**
 * Select the options as displayed in the picture.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/iobserve-unnecessary-code.png" width="100%" alt="Unnecessary Code">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/iobserve-unnecessary-code.png" width="100%" alt="Unnecessary Code">
 
 * Select the tab **Unnecessary Code**
 * Select the options as displayed in the picture.
@@ -110,7 +110,7 @@ Unfold the **Editor** option and select **Templates**.
 You can also add code templates to automatically insert the license header when a new Java file is created.
 
 In the Java option under Code Style click on the settings for **Code Templates**.
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/java-code-templates.png" width="100%" alt="Java Code Templates">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/java-code-templates.png" width="100%" alt="Java Code Templates">
 
 * Click on **Import**
 * Select in the file dialog the `iobserve-java-codetemplates.xml` in the **iobserve directory**
@@ -123,7 +123,7 @@ In the Java option under Code Style click on the settings for **Code Templates**
 To avoid encoding issues (which can also be handled by git) you may want to set the correct encoding in Eclipse.
 This task is optional, as it can also be performed by git. In case you want to use you OS native settings, please configure git to manage encoding and line end conversion.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/workspace-encoding.png" width="100%" alt="Workspace Encoding">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/workspace-encoding.png" width="100%" alt="Workspace Encoding">
 
 * Unfold **General** option and select **Workspace**
 * Check if **Text file encoding** is set to **UTF-8**
@@ -135,7 +135,7 @@ This task is optional, as it can also be performed by git. In case you want to u
 
 In the Workspace preferences search for **Checkstyle**.
 
-<img src="https://github.com/research-iobserve/iobserve-analysis/blob/master/doc/eclipse-setup/checkstyle.png" width="100%" alt="Workspace Encoding">
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/doc/eclipse-setup/checkstyle.png" width="100%" alt="Workspace Encoding">
 
 * Click on **New...**
 * Choose for **Type** the **Project Relative Configuration** 
