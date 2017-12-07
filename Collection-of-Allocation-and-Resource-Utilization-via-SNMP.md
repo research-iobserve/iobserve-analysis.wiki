@@ -18,4 +18,21 @@ Main goals are:
 https://github.com/research-iobserve/iobserve-analysis <br>
 
 # Documentation
-Write me :)
+
+## Preliminary Timeline and Milestones
+  - until 4.12.
+    - researching SMNP
+    - preparing the IDE
+    - installation and Study of Kieker
+    - creation of a preliminary timeline for the project
+    - definition of project milestones
+  - until 11.12.
+    - write a project proposal
+  - 11.12
+    - **milestone**: present the propsal
+  - until 22.12.
+    - **milestone**: abstract interface from Kieker-Records to SMNP-Messages
+  - until 15.1.
+    - **milestone**: implementation of a Parser from SMNP-Messages to Kieker-Records
+  - until 29.1.
+    - **milestone**: implementation of a Kieker-Agents for the creation and sending of SMNP-Messages
