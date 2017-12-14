@@ -14,6 +14,7 @@ We use this supplementary repository to provide jars which are not available via
 * Switch to the `iobserve-analysis` folder
 * Create a `gradle.properties` file
 * Add a line with the following property: `api.baseline=/PATH/iobserve-repository/mvn-repo`
+* Windows users: Replace '\' with '/' in your path. Gradle will not accept '\'.
 
 Note: the path must be an absolute path.
 
