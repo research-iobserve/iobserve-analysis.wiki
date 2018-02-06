@@ -19,6 +19,24 @@ https://github.com/research-iobserve/iobserve-analysis <br>
 
 # Documentation
 
+## Survey of SNMP Libraries for Java
+  - Link collection: http://www.snmplink.org/software/fordeveloper/#8
+  - Java Dynamic Management Kit: Java Classes and tools for creating monitoring Solutions based on the SNMP Standard
+  - SNMP4J: Open Source SNMP implementation for Java
+  - JSNMP: Java open source Project
+    -Note: defunct
+  - netsnmpj: open source library
+  - WebNMS: Framework for standert compliant management of devices
+  - DynamicSNMP: SNMP Agent SDK
+  - AMT Network Ferret
+    - Note: Pay for Source Code
+  - iReasoning Java SNMP API
+  - iReasoning Java SNMP Agent Builder
+  - jSNMP Enterprises
+    - Note: discontinued
+  - MG-SOFT SNMP Software Development Lab
+  - IP*Works! SNMP
+
 ## Preliminary Timeline and Milestones
   - until 4.12.
     - researching SMNP
