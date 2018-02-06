@@ -24,7 +24,7 @@ https://github.com/research-iobserve/iobserve-analysis <br>
   - Java Dynamic Management Kit: Java Classes and tools for creating monitoring Solutions based on the SNMP Standard
   - SNMP4J: Open Source SNMP implementation for Java
   - JSNMP: Java open source Project
-    -Note: defunct
+    - Note: defunct
   - netsnmpj: open source library
   - WebNMS: Framework for standert compliant management of devices
   - DynamicSNMP: SNMP Agent SDK
