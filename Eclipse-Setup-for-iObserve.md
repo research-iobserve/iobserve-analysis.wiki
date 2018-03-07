@@ -13,7 +13,9 @@ The present configuration is tested with Eclipse Oxygen, but should also work wi
 
 ## Coding Conventions
 
-We know that people might have different coding conventions in different projects, this tutorial instructs how to setup the formatter and the editor in for the iObserve project specific manner. If you want these coding styles to be present in all projects you have to deviate from the given instructions or reproduce the setup for every project.
+We know people have different coding conventions in their projects which might differ from our setup. However, we need a common setup for our iObserve. This tutorial instructs how to setup the code formatter and the editor for the iObserve project. The illustration follows the setup in Eclipse. In case you use other development environments, e.g., Emacs, VisualStudio or InelliJ, you must mimic the coding style in your specific IDE. As all settings are also enforced with checkstyle, findbugs and pmd, you can also follow the respective quality tools. 
+
+If you want these coding styles to be present in all projects you have to deviate from the given instructions or reproduce the setup for every project.
 
 As iObserve comprises multiple Eclipse projects, it is preferable to use a workspace wide configuration. Therefore, we encourage you to create a separate workspace for iObserve and follow these instructions.
 
