@@ -5,11 +5,11 @@ The present configuration is tested with Eclipse Neon, but should also work with
 ## Prerequisites
 
 * Java JDK 8
-* Eclipse Neon
+* Eclipse Oxygen
 * Eclipse Gradle support
-* Eclipse support for Checkstyle
+* Eclipse support for Checkstyle (use Christian Wulfs plugin, optional)
 * Eclipse support for Findbugs (optional)
-* Eclipse support for PMD (optional)
+* Eclipse support for PMD (use Christian Wulfs plugin, optional)
 
 ## Coding Conventions
 
