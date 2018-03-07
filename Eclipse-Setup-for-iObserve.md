@@ -30,7 +30,7 @@ Unfold the **Java Code Style** option and then **Clean Up**. This will open the 
 <img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse-setup/iobserve-clean-up.png" width="100%" alt="Clean Up">
 
 * Now click on the **Import...**-button under **Active - Profile**. This brings up a file dialog.
-* Select in the file dialog the `iobserve-eclipse-cleanup.xml` in the **iobserve directory**.
+* Select in the file dialog the `ide-configuration/eclipse/cleanup-rules.xml` relative to the **iobserve directory**.
 * Ensure that the **iObserve cleanup Rules** are displayed as active entry in the selector below.
 * Finally click on Apply to apply the clean up settings.
 
@@ -41,7 +41,7 @@ Unfold the **Java Code Style** option and then **Formatter**. This will open the
 <img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse-setup/iobserve-formatter.png" width="100%" alt="Formatter">
 
 * Now click on the **Import...**-button under **Active - Profile**. This brings up a file dialog.
-* Select in the file dialog the `iobserve-eclipse-formatter.xml` in the **iobserve directory**.
+* Select in the file dialog the `ide-configuration/eclipse/code-formatter.xml` relative to the **iobserve directory**.
 * Ensure that the **iObserve Code Format** is displayed as active entry in the selector below.
 * Finally click on Apply to apply the formatter settings.
 
@@ -104,7 +104,7 @@ Unfold the **Editor** option and select **Templates**.
 
 
 * Select the **Import...**-button on the right. This brings up a file dialog.
-* Select in the file dialog the `iobserve-java-templates.xml` in the **iobserve directory**.
+* Select in the file dialog the `ide-configuration/eclipse/java-templates.xml` relative to the **iobserve directory**.
 * In the **Templates**,  press **Apply** to apply these settings.
 
 #### Setup the Header for new Files
@@ -115,7 +115,7 @@ In the Java option under Code Style click on the settings for **Code Templates**
 <img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse-setup/java-code-templates.png" width="100%" alt="Java Code Templates">
 
 * Click on **Import**
-* Select in the file dialog the `iobserve-java-codetemplates.xml` in the **iobserve directory**
+* Select in the file dialog the `ide-configuration/eclipse/java-codetemplates.xml` relative to the **iobserve directory**
 
 * Click **Ok** and then **Apply**
 
@@ -142,7 +142,7 @@ In the Workspace preferences search for **Checkstyle**.
 * Click on **New...**
 * Choose for **Type** the **Project Relative Configuration** 
 * **Name** it **iObserve**
-* Click on the **Browse...* button and look in **iobserve-analysis** for `iobserve-checkstyle-rules.xml`
+* Click on the **Browse...* button and look in **iobserve-analysis**`/ide-configuration/eclipse/` for `checkstyle-rules.xml`
 * Click **Ok** and leave the preference dialog
 
 * Go to each project and open the properties dialog
