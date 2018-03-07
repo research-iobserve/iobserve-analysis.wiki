@@ -7,9 +7,9 @@ The present configuration is tested with Eclipse Neon, but should also work with
 * Java JDK 8
 * Eclipse Oxygen
 * Eclipse Gradle support
-* Eclipse support for Checkstyle (use Christian Wulfs plugin, optional)
+* Eclipse support for Quality Tools
+  * Checkstyle and PMD https://github.com/ChristianWulf/qa-eclipse-plugin
 * Eclipse support for Findbugs (optional)
-* Eclipse support for PMD (use Christian Wulfs plugin, optional)
 
 ## Coding Conventions
 
