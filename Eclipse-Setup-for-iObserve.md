@@ -8,7 +8,7 @@ The present configuration is tested with Eclipse Oxygen, but should also work wi
 * Eclipse Oxygen
 * Eclipse Gradle support
 * Eclipse support for Quality Tools
-  * Checkstyle and PMD https://github.com/ChristianWulf/qa-eclipse-plugin
+  * Checkstyle and PMD support is provided https://github.com/ChristianWulf/qa-eclipse-plugin
   * Eclipse support for Findbugs (optional)
 
 ## Coding Conventions
