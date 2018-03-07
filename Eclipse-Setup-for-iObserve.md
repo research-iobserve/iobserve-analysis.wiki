@@ -9,7 +9,7 @@ The present configuration is tested with Eclipse Neon, but should also work with
 * Eclipse Gradle support
 * Eclipse support for Quality Tools
   * Checkstyle and PMD https://github.com/ChristianWulf/qa-eclipse-plugin
-* Eclipse support for Findbugs (optional)
+  * Eclipse support for Findbugs (optional)
 
 ## Coding Conventions
 
