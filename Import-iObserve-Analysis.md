@@ -33,9 +33,20 @@ The project `iobserve-analysis` uses Gradle as build tool. When using Eclipse as
 
 <img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse/import-projects/iobserve-analysis/import-gradle-project.png" width="100%" alt="Wizard project page">
 
+* In the **Project Page** select the browse button in the upper right corner for the **Project root directory**; this opens a directory dialog.
 
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse/import-projects/iobserve-analysis/select-project-folder.png" width="100%" alt="Project root directory dialog">
 
-<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse/import-projects/iobserve-analysis/import-gradle-project.png" width="100%" alt="Wizard project page">
+* Use the facilities of that dialog to find the project directory on your volume.
+* Select the project folder ìobserve-analysis`
+* Click on **Open**; this closes the file dialog and shows the import wizard dialog with the proper project path
 
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse/import-projects/iobserve-analysis/project-selection.png" width="100%" alt="Wizard project page">
 
-<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse/import-projects/iobserve-analysis/import-gradle-project.png" width="100%" alt="Wizard project page">
+* Click the **Next >** button; this switches the wizard
+* Click the **Finish** button; this will close the dialog and start the project import. This may take a while.
+* After a successful import, your Eclipse instance looks like follows:
+
+<img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse/import-projects/iobserve-analysis/import-complete.png" width="100%" alt="Eclipse after import">
+<img src="" width="100%" alt="Wizard project page">
+<img src="" width="100%" alt="Wizard project page">
