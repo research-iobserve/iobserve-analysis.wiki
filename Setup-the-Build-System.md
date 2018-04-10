@@ -20,4 +20,4 @@ Note: the path must be an absolute path.
 
 ## Compilation
 
-You can compile it on command line with `./gradlew` or in Eclipse (requires gradle support). Note the project must be imported as gradle project.
+You can compile it on command line with `./gradlew build` or in Eclipse (requires gradle support). Note the project must be imported as gradle project.
