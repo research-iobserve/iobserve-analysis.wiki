@@ -19,13 +19,13 @@
 * [Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend](Integrate-iObserve-Visualizations-with-the-ExplorViz-Frontend)
 * [Extend the Visualization (Planning, Forecasting, Behavior Mixes)](Extend-the-Visualization-(Planning,-Forecasting,-Behavior-Mixes))
 * [Refactoring and Modernization of the Behavior Analysis](Refactoring-and-Modernization-of-the-Behavior-Analysis)
-
+* [Collection of Allocation and Resource Utilization via SNMP](Collection-of-Allocation-and-Resource-Utilization-via-SNMP) 
 ### Active
 
 * Comparison of user behavior aggregation approaches (Marc Adolf, Reiner Jung, Kiel)
 * Observation of dataflow and content (Eric Schmieders, Robert Heinrich, Reiner Jung, Marc Adolf, Essen, Karlsruhe, Kiel)
 * Visualization integration into ExplorViz (Christian Zirkelbach, Kiel)
-* [Collection of Allocation and Resource Utilization via SNMP](Collection-of-Allocation-and-Resource-Utilization-via-SNMP) (jre, Kiel)
+* [Implement and Evaluate Other Hierarchical Clustering Approaches](Implement-and-Evaluate-Other-Hierarchical-Clustering-Approaches) (SLenga, Kiel)
 
 ### Finished Projects
 * [Kiel Master Project SS 17](Kiel-Master-Project-SS17)
