@@ -18,11 +18,11 @@ For the Hierarchical Clustering, you can choose from different distance metrics 
 * `euclidean`: Use the Euclidean distance metric.
 * `manhatten`: Use the Manhatten distance metric.
 
-Additionally, you can choose from different cluster selection methods for your Experiment in order to select the appropriate amount of clusters:
+Additionally, you can choose from different cluster selection methods for your experiment in order to select the appropriate amount of clusters:
 * `elbow`: Use the Elbow Method.
 * `avgsil`: Use the Average Silhouette Method.
 * `gap`: Use the Gap Statistic Method.
 
 After you are done configurating the analysis.config, you can execute the Hierarchical Clustering using Eclipse. Make sure to set the Program arguments of your Run Configuration to <br/> `-c analysis.config` and your VM arguments to `-Dlog4j.configuration=file:/iobserve-analysis/log4j.cfg`.
 
-You can also use the Shell script `execute-analysis.sh` in order to generate an analysis.config file for you. This Skript can be also found in the Directory `iobserve-analysis/analysis`.
+You can also use the shell script `execute-analysis.sh` in order to generate an analysis.config file for you. This script can be also found in the directory `iobserve-analysis/analysis`.
