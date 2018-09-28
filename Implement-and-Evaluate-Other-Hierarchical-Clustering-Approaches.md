@@ -15,12 +15,13 @@ In order to use the here implemented Hierarchical Clustering approaches, you nee
 
 Next, you need to set up your experiment. For that, an analysis.config file is needed which you can find in iobserve-analysis/analysis. This config file set all necessary parameters for your clustering experiment. There, you want to set sourceDirectory, pcm.directory.db, pcm.directory.init, baseURL and outputURL accordingly.
 For the Hierarchical Clustering, you can choose from different distance metrics for your experiment:
-* euclidean: Use the Euclidean distance metric.
-* manhatten: Use the Manhatten distance metric.
+* `euclidean`: Use the Euclidean distance metric.
+* `manhatten`: Use the Manhatten distance metric.
 
 Additionally, you can choose from different cluster selection methods for your Experiment in order to select the appropriate amount of clusters:
-* elbow: Use the Elbow Method.
-* avgsil: Use the Average Silhouette Method.
-* gap: Use the Gap Statistic Method.
+* `elbow`: Use the Elbow Method.
+* `avgsil`: Use the Average Silhouette Method.
+* `gap`: Use the Gap Statistic Method.
 
-After you are done configurating the analysis.config, you can execute the Hierarchical Clustering using Eclipse. Make sure to set the Program arguments of your Run Configuration to `-c analysis.config` and your VM arguments to `-Dlog4j.configuration=file:/iobserve-analysis/log4j.cfg`.
+After you are done configurating the analysis.config, you can execute the Hierarchical Clustering using Eclipse. Make sure to set the Program arguments of your Run Configuration to
+`-c analysis.config` and your VM arguments to `-Dlog4j.configuration=file:/iobserve-analysis/log4j.cfg`.
