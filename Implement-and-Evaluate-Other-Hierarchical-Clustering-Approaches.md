@@ -23,4 +23,4 @@ Additionally, you can choose from different cluster selection methods for your E
 * `avgsil`: Use the Average Silhouette Method.
 * `gap`: Use the Gap Statistic Method.
 
-After you are done configurating the analysis.config, you can execute the Hierarchical Clustering using Eclipse. Make sure to set the Program arguments of your Run Configuration to  `-c analysis.config` and your VM arguments to `-Dlog4j.configuration=file:/iobserve-analysis/log4j.cfg`.
+After you are done configurating the analysis.config, you can execute the Hierarchical Clustering using Eclipse. Make sure to set the Program arguments of your Run Configuration to <br/> `-c analysis.config` and your VM arguments to `-Dlog4j.configuration=file:/iobserve-analysis/log4j.cfg`.
