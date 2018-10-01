@@ -41,5 +41,5 @@ This method determines the number of clusters where the addition of another clus
 ## Average Silhouette Method
 This method determines how well each data point is located in its assigned cluster by comparing it to the positions of all other clusters in the same cluster. Additionally, it compared the position to all other clusters in every other cluster to determine how bad it lies in the not assigned clusters.
 
-
-
+## Gap Statistic Method
+This method compared the inter-cluster similarity of each possible clustering to the inter-cluster similarity of possible clusterings of a random-uniform distributed generated reference data sets. The goal is to choose a clustering with a large **gap** in comparison to the clustering of the reference data set.
