@@ -38,5 +38,8 @@ Unlike other clustering mehtods like KMeansClustering, the user does not choose 
 ## Elbow Method
 This method determines the number of clusters where the addition of another cluster does not significantly increases the quality of each cluster of the clustering. This number is called the **Elbow**. For that, it calculates for each k = 1,...,n possible clusterings, where n is the number of data points. For each k, it calculates the sum of all inter-cluster similarites of every cluster in the clustering. Then it searches the elbow. The problem with this method is, that there is not always a clear elbow, depending on the input data. In this case, the selected number of clusters might be supoptimal.
 
+## Average Silhouette Method
+This method determines how well each data point is located in its assigned cluster by comparing it to the positions of all other clusters in the same cluster. Additionally, it compared the position to all other clusters in every other cluster to determine how bad it lies in the not assigned clusters.
+
 
 
