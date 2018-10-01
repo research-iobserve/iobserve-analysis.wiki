@@ -33,6 +33,10 @@ This project uses agglomerative clustering in order to cluster user behavior dat
 In order to merge clusters, there are different similarity measurements, the so called `linkages`that can be used to determine the similarity between two. In this project, it is possible to choose between `singe`, `average` and `complete` linkage. Depending on which linkage is used, the resulting dendograms might differ.
 
 
-Unlike other clustering mehtods like KMeansClustering, the user does not choose the number of clusters for the clustering result. Instead, this is done by an Algorithm. There are different ways to choose an appropriate number of clusters and each of them might provide better results than the others for certain Input data. This Project focuses on the `Elbow Method`, the `Average Silhouette Method` and the `Gap Statistic Method` which the user can choose from.
+Unlike other clustering mehtods like KMeansClustering, the user does not choose the number of clusters for the clustering result. Instead, this is done by an Algorithm. There are different ways to choose an appropriate number of clusters and each of them might provide better results than the others for certain Input data. This Project focuses on the `Elbow Method`, the `Average Silhouette Method` and the `Gap Statistic Method` which the user can choose from. The next section briefly explains each of these methods.
+
+## Elbow Method
+This method determines the number of clusters where the addition of another cluster does not significantly increases the quality of each cluster of the clustering. This number is called the **Elbow**. For that, it calculates for each k = 1,...,n possible clusterings, where n is the number of data points. For each k, it calculates the sum of all inter-cluster similarites of every cluster in the clustering. Then it searches the elbow. The problem with this method is, that there is not always a clear elbow, depending on the input data. In this case, the selected number of clusters might be supoptimal.
+
 
 
