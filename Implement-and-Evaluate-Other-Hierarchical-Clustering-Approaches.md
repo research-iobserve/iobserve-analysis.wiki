@@ -28,7 +28,7 @@ After you are done configurating the analysis.config, you can execute the Hierar
 You can also use the shell script `execute-analysis.sh` in order to generate an analysis.config file for you. This script can be also found in the directory `iobserve-analysis/analysis`.
 
 # Hierarchical Clustering
-This project uses agglomerative clustering in order to cluster user behavior data from the JPetStore into distinct clusters in order to find rules and similarity patterns in user behaviors. Agglomerative clustering starts by putting each data point of the user behavior into a single cluster. Then, it iteratively merges the most similar clusters to a single cluster until there is only a single cluster that contains all data points. This procedure can be visualized by a so called **Dendogram**.
+This project uses agglomerative clustering in order to cluster user behavior data from the JPetStore into distinct clusters in order to find rules and similarity patterns in user behaviors. The Goal is to create user behavior models to predict future user behavior. Agglomerative clustering starts by putting each data point of the user behavior into a single cluster. Then, it iteratively merges the most similar clusters to a single cluster until there is only a single cluster that contains all data points. This procedure can be visualized by a so called **Dendogram**.
 
 In order to merge clusters, there are different similarity measurements, the so called `linkages`that can be used to determine the similarity between two. In this project, it is possible to choose between `singe`, `average` and `complete` linkage. Depending on which linkage is used, the resulting dendograms might differ.
 
@@ -43,3 +43,9 @@ This method determines how well each data point is located in its assigned clust
 
 ## Gap Statistic Method
 This method compared the inter-cluster similarity of each possible clustering to the inter-cluster similarity of possible clusterings of a random-uniform distributed generated reference data sets. The goal is to choose a clustering with a large **gap** in comparison to the clustering of the reference data set.
+
+
+# Future Work
+
+An evaluation of the three implemented clustering selection methods with fixed user behavior data for the JPetStore shows that the Average Silhouette Method provides satisfactory results, while Gap Statistic Method and the Elbow Method provide mixed results. Additional testing with more diverse user Input data is necessary.
+Another important fact to be addressed is, that user input data needs to be weighted in order to create a model for future user behavior. As it is now, a user buying a dog is as similar to a user buying a cat and another user buying a snake, even though there might be a big difference in user preferences.
