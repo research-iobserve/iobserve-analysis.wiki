@@ -23,17 +23,17 @@ Additionally, you can choose from different cluster selection methods for your e
 * `avgsil`: Use the Average Silhouette Method.
 * `gap`: Use the Gap Statistic Method.
 
-After you are done configurating the analysis.config, you can execute the Hierarchical Clustering using Eclipse. Make sure to set the Program arguments of your Run Configuration to <br/> `-c analysis.config` and your VM arguments to `-Dlog4j.configuration=file:/iobserve-analysis/log4j.cfg`.
+After you are done configurating the analysis.config, you can execute the Hierarchical Clustering using Eclipse. Make sure to set the program arguments of your Run Configuration to <br/> `-c analysis.config` and your VM arguments to `-Dlog4j.configuration=file:/iobserve-analysis/log4j.cfg`.
 
-You can also use the shell script `execute-analysis.sh` in order to generate an analysis.config file for you. This script can be also found in the directory `iobserve-analysis/analysis`.
+You can also use the shell script `execute-analysis.sh` in order to generate an analysis.config file for you. This script can also be found in the directory `iobserve-analysis/analysis`.
 
 # Hierarchical Clustering
-This project uses agglomerative clustering in order to cluster user behavior data from the JPetStore into distinct clusters in order to find rules and similarity patterns in user behaviors. The Goal is to create user behavior models to predict future user behavior. Agglomerative clustering starts by putting each data point of the user behavior into a single cluster. Then, it iteratively merges the most similar clusters to a single cluster until there is only a single cluster that contains all data points. This procedure can be visualized by a so called **Dendogram**.
+This project uses agglomerative clustering in order to cluster user behavior data from the JPetStore into distinct clusters. The goal is to find rules and similarity patterns in user behaviors and to create user behavior models for predicting future user behavior. Agglomerative clustering starts by putting each data point of the user behavior into a single cluster. Then, it iteratively merges the two most similar clusters into a single cluster until there is only a single cluster that contains all data points. This procedure can be visualized by a so called **Dendogram**.
 
-In order to merge clusters, there are different similarity measurements, the so called `linkages`that can be used to determine the similarity between two. In this project, it is possible to choose between `singe`, `average` and `complete` linkage. Depending on which linkage is used, the resulting dendograms might differ.
+In order to merge clusters, there are different similarity measurements, the so called `linkages` that can be used to determine the similarity between two. In this project, it is possible to choose between `singe`, `average` and `complete` linkage. Depending on which linkage is used, the resulting dendograms might differ.
 
 
-Unlike other clustering mehtods like KMeansClustering, the user does not choose the number of clusters for the clustering result. Instead, this is done by an Algorithm. There are different ways to choose an appropriate number of clusters and each of them might provide better results than the others for certain Input data. This Project focuses on the `Elbow Method`, the `Average Silhouette Method` and the `Gap Statistic Method` which the user can choose from. The next section briefly explains each of these methods.
+Unlike other clustering mehtods like KMeansClustering, the user does not choose the number of clusters for the clustering result. Instead, this is done by an algorithm. There are different ways to choose an appropriate number of clusters and each of them might provide better results than the others for certain input data. This project focuses on the `Elbow Method`, the `Average Silhouette Method` and the `Gap Statistic Method` which the user can choose from. The next section briefly explains each of these methods.
 
 ## Elbow Method
 This method determines the number of clusters where the addition of another cluster does not significantly increases the quality of each cluster of the clustering. This number is called the **Elbow**. For that, it calculates for each k = 1,...,n possible clusterings, where n is the number of data points. For each k, it calculates the sum of all inter-cluster similarites of every cluster in the clustering. Then it searches the elbow. The problem with this method is, that there is not always a clear elbow, depending on the input data. In this case, the selected number of clusters might be supoptimal.
@@ -47,5 +47,5 @@ This method compared the inter-cluster similarity of each possible clustering to
 
 # Future Work
 
-An evaluation of the three implemented clustering selection methods with fixed user behavior data for the JPetStore shows that the Average Silhouette Method provides satisfactory results, while Gap Statistic Method and the Elbow Method provide mixed results. Additional testing with more diverse user Input data is necessary.
+An evaluation of the three implemented clustering selection methods with fixed user behavior data for the JPetStore shows that the Average Silhouette Method provides satisfactory results, while Gap Statistic Method and the Elbow Method provide mixed results. Additional testing with more diverse user input data is necessary.
 Another important fact to be addressed is, that user input data needs to be weighted in order to create a model for future user behavior. As it is now, a user buying a dog is as similar to a user buying a cat and another user buying a snake, even though there might be a big difference in user preferences.
