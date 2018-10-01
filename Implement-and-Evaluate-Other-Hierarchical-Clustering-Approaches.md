@@ -26,3 +26,13 @@ Additionally, you can choose from different cluster selection methods for your e
 After you are done configurating the analysis.config, you can execute the Hierarchical Clustering using Eclipse. Make sure to set the Program arguments of your Run Configuration to <br/> `-c analysis.config` and your VM arguments to `-Dlog4j.configuration=file:/iobserve-analysis/log4j.cfg`.
 
 You can also use the shell script `execute-analysis.sh` in order to generate an analysis.config file for you. This script can be also found in the directory `iobserve-analysis/analysis`.
+
+# Hierarchical Clustering
+This project uses agglomerative clustering in order to cluster user behavior data from the JPetStore into distinct clusters in order to find rules and similarity patterns in user behaviors. Agglomerative clustering starts by putting each data point of the user behavior into a single cluster. Then, it iteratively merges the most similar clusters to a single cluster until there is only a single cluster that contains all data points. This procedure can be visualized by a so called **Dendogram**.
+
+In order to merge clusters, there are different similarity measurements, the so called `linkages`that can be used to determine the similarity between two. In this project, it is possible to choose between `singe`, `average` and `complete` linkage. Depending on which linkage is used, the resulting dendograms might differ.
+
+
+Unlike other clustering mehtods like KMeansClustering, the user does not choose the number of clusters for the clustering result. Instead, this is done by an Algorithm. There are different ways to choose an appropriate number of clusters and each of them might provide better results than the others for certain Input data. This Project focuses on the `Elbow Method`, the `Average Silhouette Method` and the `Gap Statistic Method` which the user can choose from.
+
+
