@@ -50,7 +50,7 @@ Unfold the **Java Code Style** option and then **Formatter**. This will open the
 Unfold the **Java Code Style** option and then **Organize Imports**. This will open the Organize Imports form in the dialog.
 <img src="https://github.com/research-iobserve/iobserve-documents/blob/master/eclipse-setup/iobserve-organize-imports.png" width="100%" alt="Organize Imports">
 
-* Now click on the **Import...**-button under **Active - Profile**. This brings up a file dialog.
+* Now click on the **Import...**-button under. This brings up a file dialog.
 * Select in the file dialog the `ide-configuration/eclipse/iobserve.importorder` relative to the **iobserve directory**.
 * Ensure that the list corresponds to the screenshot above.
 * Finally click on Apply to apply the import order settings.
